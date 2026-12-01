@@ -4,976 +4,1052 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEON ESCAPE | EmilionStudios</title>
+<title>NEON ESCAPE 2.0 | EmilionStudios</title>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: radial-gradient(circle at top, #18204a, #050510 65%);
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    overflow-x: hidden;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;background:radial-gradient(circle at top,#18204a,#050510 65%);
+ color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden
 }
-
-header { padding: 25px 10px 10px; }
-
-h1 {
-    color: #00f7ff;
-    font-size: 42px;
-    text-shadow: 0 0 12px #00eaff, 0 0 25px #0066ff;
-    margin-bottom: 5px;
+header{padding:20px 10px 8px}
+h1{color:#00f7ff;font-size:40px;text-shadow:0 0 12px #00eaff,0 0 25px #0066ff;margin-bottom:5px}
+.studio{color:#a7a7ff;letter-spacing:4px;font-size:12px}
+button,select{font-family:inherit;cursor:pointer}
+button{
+ background:#171737;border:1px solid #00eaff;color:white;padding:10px 15px;
+ margin:4px;border-radius:9px;font-size:14px;box-shadow:0 0 9px #00eaff33
 }
-
-.studio {
-    color: #a7a7ff;
-    letter-spacing: 4px;
-    font-size: 12px;
+button:hover{background:#30366b}
+button:disabled{opacity:.4;cursor:not-allowed}
+.main{background:#006b83;font-weight:bold;padding:13px 25px}
+.purple{border-color:#b58cff;background:#302050}
+.topButtons{position:fixed;top:10px;z-index:30}
+#musicOpen{left:10px}
+#musicMute{right:10px}
+.panel{
+ width:min(94%,390px);margin:14px auto;padding:14px;background:#111127;
+ border:1px solid #765cff;border-radius:13px;box-shadow:0 0 15px #765cff33
 }
-
-button { font-family: inherit; cursor: pointer; }
-
-.music-button {
-    position: fixed;
-    top: 15px;
-    right: 15px;
-    z-index: 30;
-    padding: 11px 15px;
-    background: #15152e;
-    color: white;
-    border: 1px solid #00eaff;
-    border-radius: 12px;
-    font-size: 20px;
-    box-shadow: 0 0 12px #00eaff66;
+.panel h2{color:#c4aaff;margin:5px 0 12px}
+#musicPanel{display:none;border-color:#00eaff}
+#musicPanel select,#worldSelect,#modeSelect{
+ background:#10102b;color:white;border:1px solid #00eaff;border-radius:8px;padding:9px
 }
-
-.music-open {
-    position: fixed;
-    top: 15px;
-    left: 15px;
-    z-index: 30;
-    padding: 11px 13px;
-    background: #15152e;
-    color: white;
-    border: 1px solid #a477ff;
-    border-radius: 12px;
-    box-shadow: 0 0 12px #a477ff66;
+#musicPanel select{width:100%;margin:8px 0}
+#trackName{color:#00f7ff;min-height:20px;margin:10px}
+#volume{width:90%;accent-color:#00eaff}
+#menu{max-width:370px;margin:12px auto;padding:12px}
+#menu p{line-height:1.5}
+#game{
+ width:310px;height:440px;margin:15px auto;position:relative;overflow:hidden;
+ border:2px solid #00eaff;border-radius:15px;
+ background:linear-gradient(#090d28,#11113b);box-shadow:0 0 25px #00eaff66
 }
-
-#musicPanel {
-    display: none;
-    position: relative;
-    width: 310px;
-    margin: 15px auto;
-    padding: 15px;
-    border: 1px solid #a477ff;
-    border-radius: 14px;
-    background: #11112b;
-    box-shadow: 0 0 18px #8655ff55;
-    z-index: 10;
+.lane{position:absolute;top:0;height:100%;width:1px;background:#ffffff20}
+#lane1{left:33.33%}#lane2{left:66.66%}
+.player,.obstacle,.coin,.power{
+ position:absolute;width:33.33%;text-align:center;font-size:34px;transition:left .12s
 }
-
-#musicPanel h2 {
-    color: #c4aaff;
-    margin: 5px;
+.player{bottom:25px;z-index:3;filter:drop-shadow(0 0 8px #00eaff)}
+.obstacle{top:80px;filter:drop-shadow(0 0 8px #ff315b)}
+.coin{top:220px;filter:drop-shadow(0 0 8px gold)}
+.power{top:300px;filter:drop-shadow(0 0 8px #bd7bff)}
+#score{font-size:21px;color:#00f7ff;margin:8px}
+#message{min-height:27px;color:#ffe66d;font-weight:bold}
+.controls button{font-size:20px;padding:10px 25px}
+#pauseOverlay{
+ display:none;position:absolute;inset:0;z-index:10;background:#050510dd;
+ align-items:center;justify-content:center;flex-direction:column
 }
-
-#trackName {
-    color: #00f7ff;
-    margin: 15px 0;
-    font-weight: bold;
-    min-height: 20px;
-}
-
-.music-controls button {
-    background: #20204a;
-    color: white;
-    border: 1px solid #00eaff;
-    border-radius: 9px;
-    padding: 9px 12px;
-    margin: 3px;
-    font-size: 16px;
-}
-
-#trackSelect {
-    width: 100%;
-    padding: 9px;
-    border-radius: 8px;
-    background: #10102b;
-    color: white;
-    border: 1px solid #00eaff;
-    margin: 8px 0;
-}
-
-#volume {
-    width: 90%;
-    accent-color: #00eaff;
-}
-
-.volume-label {
-    font-size: 13px;
-    color: #aaaaff;
-}
-
-#game {
-    width: 310px;
-    height: 440px;
-    margin: 20px auto;
-    position: relative;
-    overflow: hidden;
-    border: 2px solid #00eaff;
-    border-radius: 15px;
-    background: linear-gradient(#090d28, #11113b);
-    box-shadow: 0 0 25px #00eaff66;
-}
-
-.lane {
-    position: absolute;
-    top: 0;
-    height: 100%;
-    width: 1px;
-    background: #ffffff20;
-}
-
-#lane1 { left: 33.33%; }
-#lane2 { left: 66.66%; }
-
-.player, .obstacle, .coin {
-    position: absolute;
-    font-size: 34px;
-    width: 33.33%;
-    text-align: center;
-    transition: left 0.12s;
-}
-
-.player { bottom: 25px; z-index: 3; }
-
-.obstacle {
-    top: 80px;
-    filter: drop-shadow(0 0 8px #ff315b);
-}
-
-.coin {
-    top: 220px;
-    filter: drop-shadow(0 0 8px gold);
-}
-
-#score {
-    font-size: 22px;
-    color: #00f7ff;
-    margin: 12px;
-}
-
-.controls button, .main-button {
-    background: #171737;
-    border: 1px solid #00eaff;
-    color: white;
-    padding: 12px 22px;
-    margin: 5px;
-    border-radius: 10px;
-    font-size: 17px;
-    box-shadow: 0 0 10px #00eaff44;
-}
-
-button:hover { background: #26336b; }
-
-.main-button {
-    background: #006b83;
-    font-weight: bold;
-    padding: 14px 35px;
-}
-
-.pause-button {
-    background: #33245f !important;
-    border: 1px solid #b58cff !important;
-    color: white;
-    padding: 12px 28px;
-    margin: 8px;
-    border-radius: 10px;
-    font-size: 17px;
-    box-shadow: 0 0 12px #a477ff55;
-}
-
-#message {
-    min-height: 28px;
-    color: #ffe66d;
-    font-weight: bold;
-    font-size: 18px;
-}
-
-#menu {
-    margin: 20px auto;
-    max-width: 330px;
-    padding: 15px;
-}
-
-#gameOver {
-    display: none;
-    margin: 20px auto;
-}
-
-#nameInput {
-    padding: 11px;
-    width: 190px;
-    border-radius: 8px;
-    border: 1px solid #00eaff;
-    background: #10102b;
-    color: white;
-    text-align: center;
-}
-
-.records {
-    width: 310px;
-    margin: 25px auto;
-    padding: 15px;
-    border: 1px solid #765cff;
-    border-radius: 12px;
-    background: #111127;
-}
-
-.records h2 { color: #c4aaff; }
-
-.record {
-    display: flex;
-    justify-content: space-between;
-    padding: 7px;
-    border-bottom: 1px solid #ffffff18;
-}
-
-footer {
-    color: #7777a9;
-    padding: 25px;
-    font-size: 12px;
-}
-
-#pauseOverlay {
-    display: none;
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    background: #050510dd;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-}
-
-#pauseOverlay h2 {
-    color: #00f7ff;
-    font-size: 32px;
-    text-shadow: 0 0 15px #00eaff;
-}
-
-@media (max-width: 360px) {
-    #game, .records, #musicPanel { width: 290px; }
-}
+#pauseOverlay h2{color:#00f7ff;font-size:32px;text-shadow:0 0 15px #00eaff}
+#gameOver{display:none;margin:15px auto}
+#nameInput{padding:10px;width:190px;border-radius:8px;border:1px solid #00eaff;background:#10102b;color:white;text-align:center}
+.statsGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{padding:10px;background:#1b1b3b;border-radius:9px}
+.stat strong{display:block;color:#00eaff;font-size:20px;margin-bottom:4px}
+.shipGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.shipCard{background:#1b1b3b;border:1px solid #454577;border-radius:10px;padding:10px}
+.shipCard .shipIcon{font-size:30px}
+.shipCard small{display:block;color:#aaa;margin:5px}
+.worldButtons{display:flex;justify-content:center;flex-wrap:wrap}
+.record{display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #ffffff18}
+footer{color:#7777a9;padding:25px;font-size:12px}
+.hidden{display:none!important}
+@media(max-width:360px){#game{width:290px}.panel{width:94%}}
 </style>
 </head>
 
 <body>
 
-<button class="music-open" onclick="toggleMusicPanel()">🎵 MÚSICA</button>
-
-<button class="music-button" id="musicButton" onclick="toggleMute()">🔊</button>
+<button class="topButtons" id="musicOpen" onclick="toggleMusicPanel()">🎵 MÚSICA</button>
+<button class="topButtons" id="musicMute" onclick="toggleMute()">🔊</button>
 
 <header>
-    <h1>NEON ESCAPE</h1>
-    <div class="studio">EMILIONSTUDIOS</div>
+ <h1>NEON ESCAPE</h1>
+ <div class="studio">EMILIONSTUDIOS · VERSION 2.0</div>
 </header>
 
-<!-- REPRODUCTOR -->
-<div id="musicPanel">
-    <h2>🎧 NEON MUSIC PLAYER</h2>
-    <div id="trackName">01 - Neon Dreams</div>
-
-    <select id="trackSelect" onchange="selectTrack(this.value)"></select>
-
-    <div class="music-controls">
-        <button onclick="previousTrack()">⏮️</button>
-        <button id="musicPlayButton" onclick="toggleMusicPlay()">▶️</button>
-        <button onclick="nextTrack()">⏭️</button>
-    </div>
-
-    <p class="volume-label">🔊 VOLUMEN</p>
-    <input id="volume" type="range" min="0" max="100" value="45"
-           oninput="changeVolume(this.value)">
-    <p class="volume-label">40 melodías originales · EmilionStudios</p>
+<div id="musicPanel" class="panel">
+ <h2>🎧 NEON MUSIC PLAYER</h2>
+ <div id="trackName">01 - Neon Dreams</div>
+ <select id="trackSelect" onchange="selectTrack(this.value)"></select>
+ <div>
+  <button onclick="previousTrack()">⏮️</button>
+  <button id="musicPlayButton" onclick="toggleMusicPlay()">▶️</button>
+  <button onclick="nextTrack()">⏭️</button>
+ </div>
+ <p>🔊 VOLUMEN</p>
+ <input id="volume" type="range" min="0" max="100" value="35" oninput="changeVolume(this.value)">
+ <small>40 melodías electrónicas originales generadas por el juego.</small>
 </div>
 
 <div id="menu">
-    <h2>🌌 Bienvenido</h2>
-    <p>Esquiva obstáculos, recoge monedas y consigue la mayor puntuación.</p>
-    <button class="main-button" onclick="startGame()">▶ JUGAR</button>
+ <h2>🌌 ¡Bienvenido a NEON ESCAPE!</h2>
+ <p>Esquiva obstáculos, recoge monedas, consigue poderes y desbloquea nuevas naves.</p>
+
+ <p>🌍 Mundo</p>
+ <select id="worldSelect" onchange="changeWorld(this.value)">
+  <option value="space">🌌 Espacio</option>
+  <option value="city">🌆 Ciudad futurista</option>
+  <option value="ice">❄️ Planeta helado</option>
+  <option value="lava">🌋 Planeta volcánico</option>
+ </select>
+
+ <p>🎮 Modo de juego</p>
+ <select id="modeSelect">
+  <option value="normal">⭐ Modo normal</option>
+  <option value="infinite">♾️ Modo infinito</option>
+ </select>
+ <br><br>
+ <button class="main" onclick="startGame()">▶ JUGAR</button>
+ <button onclick="dailyReward()">🎁 RECOMPENSA DIARIA</button>
+ <br>
+ <button onclick="openPanel('shopPanel')">🚀 TIENDA</button>
+ <button onclick="openPanel('missionsPanel')">📋 MISIONES</button>
+ <button onclick="openPanel('statsPanel')">📊 ESTADÍSTICAS</button>
+ <button onclick="openPanel('achievementsPanel')">🏆 LOGROS</button>
 </div>
 
-<div id="score">Puntuación: 0</div>
+<div id="gameInfo" class="hidden">
+ <div id="score">Puntuación: 0</div>
+ <div id="coinsDisplay">💰 Monedas: 0</div>
+ <div id="levelDisplay">Nivel: 1</div>
+</div>
 
-<div id="game">
-    <div class="lane" id="lane1"></div>
-    <div class="lane" id="lane2"></div>
+<div id="game" class="hidden">
+ <div class="lane" id="lane1"></div>
+ <div class="lane" id="lane2"></div>
+ <div class="player" id="player">🚀</div>
+ <div class="obstacle" id="obstacle">💥</div>
+ <div class="coin" id="coin">🪙</div>
+ <div class="power hidden" id="power">🛡️</div>
 
-    <div class="player" id="player">🚀</div>
-    <div class="obstacle" id="obstacle">💥</div>
-    <div class="coin" id="coin">🪙</div>
-
-    <div id="pauseOverlay">
-        <h2>⏸️ PAUSA</h2>
-        <p>La partida está detenida.</p>
-        <button class="main-button" onclick="pauseGame()">▶ CONTINUAR</button>
-    </div>
+ <div id="pauseOverlay">
+  <h2>⏸️ PAUSA</h2>
+  <p>Tu partida está detenida.</p>
+  <button class="main" onclick="pauseGame()">▶ CONTINUAR</button>
+ </div>
 </div>
 
 <div id="message"></div>
 
-<div class="controls">
-    <button onclick="move(-1)">⬅️</button>
-    <button onclick="move(1)">➡️</button>
+<div id="gameControls" class="hidden">
+ <div class="controls">
+  <button onclick="move(-1)">⬅️</button>
+  <button onclick="move(1)">➡️</button>
+ </div>
+ <button class="purple" id="pauseButton" onclick="pauseGame()">⏸️ PAUSAR</button>
 </div>
-
-<button class="pause-button" id="pauseButton" onclick="pauseGame()">
-    ⏸️ PAUSAR
-</button>
 
 <div id="gameOver">
-    <h2>💥 GAME OVER</h2>
-    <p id="finalScore"></p>
-    <input id="nameInput" maxlength="15" placeholder="Tu nombre">
-    <br><br>
-    <button class="main-button" onclick="saveRecord()">GUARDAR RÉCORD</button>
-    <br>
-    <button onclick="startGame()">🔄 VOLVER A JUGAR</button>
+ <h2>💥 GAME OVER</h2>
+ <p id="finalScore"></p>
+ <input id="nameInput" maxlength="15" placeholder="Tu nombre">
+ <br><br>
+ <button class="main" onclick="saveRecord()">GUARDAR RÉCORD</button>
+ <br>
+ <button onclick="returnToMenu()">🏠 MENÚ PRINCIPAL</button>
+ <button onclick="startGame()">🔄 VOLVER A JUGAR</button>
 </div>
 
-<div class="records">
-    <h2>🏆 TOP 5 RÉCORDS</h2>
-    <div id="recordList"></div>
+<!-- TIENDA -->
+<div id="shopPanel" class="panel hidden">
+ <h2>🚀 TIENDA DE NAVES</h2>
+ <p>💰 Monedas: <strong id="shopCoins">0</strong></p>
+ <div class="shipGrid" id="shipGrid"></div>
+ <button onclick="closePanels()">CERRAR</button>
 </div>
 
-<footer>
-    NEON ESCAPE © 2026 · EMILIONSTUDIOS
-</footer>
+<!-- MISIONES -->
+<div id="missionsPanel" class="panel hidden">
+ <h2>📋 MISIONES</h2>
+ <div id="missionsList"></div>
+ <button onclick="closePanels()">CERRAR</button>
+</div>
+
+<!-- ESTADÍSTICAS -->
+<div id="statsPanel" class="panel hidden">
+ <h2>📊 ESTADÍSTICAS</h2>
+ <div class="statsGrid">
+  <div class="stat"><strong id="statGames">0</strong>Partidas</div>
+  <div class="stat"><strong id="statCoins">0</strong>Monedas ganadas</div>
+  <div class="stat"><strong id="statDistance">0</strong>Puntos acumulados</div>
+  <div class="stat"><strong id="statBest">0</strong>Mejor puntuación</div>
+ </div>
+ <button onclick="closePanels()">CERRAR</button>
+</div>
+
+<!-- LOGROS -->
+<div id="achievementsPanel" class="panel hidden">
+ <h2>🏆 LOGROS</h2>
+ <div id="achievementsList"></div>
+ <button onclick="closePanels()">CERRAR</button>
+</div>
+
+<div class="panel">
+ <h2>🏆 TOP 5 RÉCORDS</h2>
+ <div id="recordList"></div>
+</div>
+
+<footer>NEON ESCAPE 2.0 © 2026 · EMILIONSTUDIOS</footer>
 
 <script>
-// ===================================
-// 🎵 40 MELODÍAS ORIGINALES
-// ===================================
-
-const trackNames = [
-"Neon Dreams", "Cyber Rush", "Galaxy Lights", "Digital Energy",
-"Night Runner", "Electric Sky", "Future Bounce", "Pixel Storm",
-"Neon Pulse", "Space Adventure", "Crystal Beat", "Turbo Galaxy",
-"Cyber Waves", "Dream Circuit", "Infinite Power", "Blue Horizon",
-"Laser World", "Starlight Drive", "Electric Motion", "Quantum Jump",
-"Neon Velocity", "Cosmic Runner", "Digital Sunset", "Hyper Space",
-"Arcade Nights", "Future Vision", "Light Speed", "Gravity Beats",
-"Skyline Rush", "Pixel Galaxy", "Electric Dreams", "Nova Pulse",
-"Cyber Legend", "Star Chaser", "Neon Horizon", "Turbo Lights",
-"Moonlight Drive", "Galaxy Bounce", "Infinity Run", "Final Escape"
-];
-
-// 8 melodías base originales.
-// Se combinan con diferentes tonalidades y ritmos.
-const melodies = [
-[0,2,4,2,5,4,2,1],
-[0,3,5,3,6,5,3,2],
-[0,4,2,5,3,6,4,2],
-[0,2,5,4,2,6,5,3],
-[0,3,2,6,4,2,5,3],
-[0,5,4,2,6,3,5,2],
-[0,2,3,5,4,6,3,2],
-[0,4,5,2,3,6,4,1]
-];
-
-const scale = [
-261.63, 293.66, 329.63, 349.23,
-392, 440, 493.88, 523.25
-];
-
-let audioContext = null;
-let masterGain = null;
-let currentTrack = 0;
-let musicPlaying = false;
-let musicMuted = false;
-let musicTimer = null;
-let musicStep = 0;
-let volumeValue = 0.45;
-
-function initAudio() {
-    if (!audioContext) {
-        const AudioClass = window.AudioContext || window.webkitAudioContext;
-
-        if (!AudioClass) return;
-
-        audioContext = new AudioClass();
-        masterGain = audioContext.createGain();
-        masterGain.gain.value = musicMuted ? 0 : volumeValue;
-        masterGain.connect(audioContext.destination);
-    }
-
-    if (audioContext.state === "suspended") {
-        audioContext.resume();
-    }
-}
-
-function playTone(frequency, duration, type, volume) {
-    if (!audioContext || !masterGain || !musicPlaying || musicMuted) return;
-
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = type;
-    oscillator.frequency.value = frequency;
-
-    gain.gain.setValueAtTime(volume, audioContext.currentTime);
-    gain.gain.exponentialRampToValueAtTime(
-        0.001,
-        audioContext.currentTime + duration
-    );
-
-    oscillator.connect(gain);
-    gain.connect(masterGain);
-
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + duration);
-}
-
-function musicTick() {
-    if (!musicPlaying || musicMuted) return;
-
-    const melody = melodies[currentTrack % melodies.length];
-
-    // Cada grupo de 5 canciones cambia de tonalidad.
-    const octaveShift = Math.floor(currentTrack / 8) % 3;
-    const root = 1 + (currentTrack % 5);
-
-    const noteIndex = melody[musicStep % melody.length];
-    const frequency = scale[noteIndex] * Math.pow(2, octaveShift - 1);
-
-    playTone(frequency, 0.24, "sawtooth", 0.045);
-
-    // Bajo suave cada cuatro pasos.
-    if (musicStep % 4 === 0) {
-        playTone(
-            65.41 * root,
-            0.42,
-            "triangle",
-            0.055
-        );
-    }
-
-    // Acentos electrónicos.
-    if (musicStep % 2 === 0) {
-        playTone(frequency * 2, 0.12, "square", 0.012);
-    }
-
-    musicStep++;
-}
-
-function startMusic() {
-    initAudio();
-    if (!audioContext) return;
-
-    musicPlaying = true;
-    musicStep = 0;
-
-    if (musicTimer) clearInterval(musicTimer);
-
-    musicTick();
-    musicTimer = setInterval(musicTick, 260);
-
-    document.getElementById("musicPlayButton").textContent = "⏸️";
-}
-
-function stopMusic() {
-    musicPlaying = false;
-
-    if (musicTimer) clearInterval(musicTimer);
-    musicTimer = null;
-
-    document.getElementById("musicPlayButton").textContent = "▶️";
-}
-
-function toggleMusicPlay() {
-    if (musicPlaying) {
-        stopMusic();
-    } else {
-        startMusic();
-    }
-}
-
-function toggleMute() {
-    musicMuted = !musicMuted;
-
-    document.getElementById("musicButton").textContent =
-        musicMuted ? "🔇" : "🔊";
-
-    if (masterGain) {
-        masterGain.gain.setTargetAtTime(
-            musicMuted ? 0 : volumeValue,
-            audioContext.currentTime,
-            0.04
-        );
-    }
-
-    if (musicMuted) {
-        if (musicTimer) clearInterval(musicTimer);
-        musicTimer = null;
-    } else if (musicPlaying) {
-        musicTick();
-        musicTimer = setInterval(musicTick, 260);
-    }
-}
-
-function changeVolume(value) {
-    volumeValue = Number(value) / 100;
-
-    if (masterGain && !musicMuted) {
-        masterGain.gain.setTargetAtTime(
-            volumeValue,
-            audioContext.currentTime,
-            0.04
-        );
-    }
-}
-
-function updateTrackName() {
-    document.getElementById("trackName").textContent =
-        String(currentTrack + 1).padStart(2, "0") +
-        " - " + trackNames[currentTrack];
-
-    document.getElementById("trackSelect").value = currentTrack;
-}
-
-function selectTrack(value) {
-    currentTrack = Number(value);
-    updateTrackName();
-
-    if (musicPlaying && !musicMuted) {
-        startMusic();
-    } else {
-        musicStep = 0;
-    }
-}
-
-function nextTrack() {
-    currentTrack = (currentTrack + 1) % trackNames.length;
-    updateTrackName();
-
-    if (musicPlaying && !musicMuted) startMusic();
-}
-
-function previousTrack() {
-    currentTrack =
-        (currentTrack - 1 + trackNames.length) % trackNames.length;
-
-    updateTrackName();
-
-    if (musicPlaying && !musicMuted) startMusic();
-}
-
-function toggleMusicPanel() {
-    const panel = document.getElementById("musicPanel");
-
-    panel.style.display =
-        panel.style.display === "block" ? "none" : "block";
-}
-
-function loadTracks() {
-    const select = document.getElementById("trackSelect");
-
-    trackNames.forEach((name, index) => {
-        const option = document.createElement("option");
-        option.value = index;
-        option.textContent =
-            String(index + 1).padStart(2, "0") + " - " + name;
-
-        select.appendChild(option);
-    });
-
-    updateTrackName();
-}
-
-// ===================================
-// 🚀 SISTEMA DEL JUEGO
-// ===================================
-
-let playerLane = 1;
-let obstacleLane = 0;
-let coinLane = 2;
-let score = 0;
-
-let gameInterval = null;
-let rescueTimeout = null;
-let countdownInterval = null;
-
-let rescueActive = false;
-let playing = false;
-let paused = false;
-let rescueDeadline = 0;
-let rescueRemaining = 0;
-
-const player = document.getElementById("player");
-const obstacle = document.getElementById("obstacle");
-const coin = document.getElementById("coin");
-
-function positionElement(element, lane) {
-    element.style.left = (lane * 33.333) + "%";
-}
-
-function updatePositions() {
-    positionElement(player, playerLane);
-    positionElement(obstacle, obstacleLane);
-    positionElement(coin, coinLane);
-}
-
-function updateScore() {
-    document.getElementById("score").textContent =
-        "Puntuación: " + score;
-}
-
-function randomLane() {
-    return Math.floor(Math.random() * 3);
-}
-
-function startGame() {
-    initAudio();
-
-    if (!musicPlaying && !musicMuted) {
-        startMusic();
-    }
-
-    clearInterval(gameInterval);
-    clearTimeout(rescueTimeout);
-    clearInterval(countdownInterval);
-
-    rescueActive = false;
-    paused = false;
-    playing = true;
-
-    score = 0;
-    playerLane = 1;
-    obstacleLane = randomLane();
-    coinLane = randomLane();
-
-    if (coinLane === obstacleLane) {
-        coinLane = (coinLane + 1) % 3;
-    }
-
-    document.getElementById("menu").style.display = "none";
-    document.getElementById("gameOver").style.display = "none";
-    document.getElementById("message").textContent = "";
-    document.getElementById("pauseOverlay").style.display = "none";
-    document.getElementById("pauseButton").style.display = "inline-block";
-    document.getElementById("pauseButton").textContent = "⏸️ PAUSAR";
-
-    updatePositions();
-    updateScore();
-
-    gameInterval = setInterval(gameTick, 700);
-}
-
-// ===================================
-// ⏸️ PAUSA DEL JUEGO
-// ===================================
-
-function pauseGame() {
-    if (!playing) return;
-
-    if (!paused) {
-        paused = true;
-
-        clearInterval(gameInterval);
-        gameInterval = null;
-
-        if (rescueActive) {
-            rescueRemaining = Math.max(0, rescueDeadline - Date.now());
-
-            clearTimeout(rescueTimeout);
-            clearInterval(countdownInterval);
-
-            rescueTimeout = null;
-            countdownInterval = null;
-        }
-
-        document.getElementById("pauseOverlay").style.display = "flex";
-        document.getElementById("pauseButton").textContent = "▶ CONTINUAR";
-    } else {
-        paused = false;
-
-        document.getElementById("pauseOverlay").style.display = "none";
-        document.getElementById("pauseButton").textContent = "⏸️ PAUSAR";
-
-        if (rescueActive) {
-            scheduleRescue(rescueRemaining);
-        } else {
-            gameInterval = setInterval(gameTick, 700);
-        }
-    }
-}
-
-function move(direction) {
-    if (!playing || paused) return;
-
-    playerLane += direction;
-
-    if (playerLane < 0) playerLane = 0;
-    if (playerLane > 2) playerLane = 2;
-
-    updatePositions();
-
-    if (rescueActive && playerLane !== obstacleLane) {
-        rescuePlayer();
-    }
-}
-
-function gameTick() {
-    if (!playing || paused || rescueActive) return;
-
-    score += 1;
-
-    if (playerLane === coinLane) {
-        score += 9;
-        coinLane = randomLane();
-    }
-
-    updateScore();
-
-    obstacleLane = randomLane();
-
-    if (Math.random() < 0.65) {
-        coinLane = randomLane();
-    }
-
-    if (coinLane === obstacleLane) {
-        coinLane = (coinLane + 1) % 3;
-    }
-
-    updatePositions();
-
-    if (playerLane === obstacleLane) {
-        startRescue();
-    }
-}
-
-// ===================================
-// ⚠️ SEGUNDA OPORTUNIDAD
-// ===================================
-
-function startRescue() {
-    rescueActive = true;
-    clearInterval(gameInterval);
-    gameInterval = null;
-
-    rescueRemaining = 2000;
-    scheduleRescue(rescueRemaining);
-}
-
-function scheduleRescue(milliseconds) {
-    rescueRemaining = milliseconds;
-    rescueDeadline = Date.now() + milliseconds;
-
-    updateRescueMessage();
-
-    clearTimeout(rescueTimeout);
-    clearInterval(countdownInterval);
-
-    rescueTimeout = setTimeout(() => {
-        if (rescueActive && !paused) {
-            finishGame();
-        }
-    }, milliseconds);
-
-    countdownInterval = setInterval(updateRescueMessage, 200);
-}
-
-function updateRescueMessage() {
-    if (!rescueActive || paused) return;
-
-    const seconds = Math.max(
-        0,
-        Math.ceil((rescueDeadline - Date.now()) / 1000)
-    );
-
-    document.getElementById("message").textContent =
-        "⚠️ ¡ESQUIVA! " + seconds;
-}
-
-function rescuePlayer() {
-    rescueActive = false;
-
-    clearTimeout(rescueTimeout);
-    clearInterval(countdownInterval);
-
-    rescueTimeout = null;
-    countdownInterval = null;
-
-    document.getElementById("message").textContent =
-        "✨ ¡TE SALVASTE!";
-
-    if (!paused && playing) {
-        gameInterval = setInterval(gameTick, 700);
-    }
-}
-
-// ===================================
-// 💥 FIN DE PARTIDA
-// ===================================
-
-function finishGame() {
-    playing = false;
-    paused = false;
-    rescueActive = false;
-
-    clearInterval(gameInterval);
-    clearTimeout(rescueTimeout);
-    clearInterval(countdownInterval);
-
-    gameInterval = null;
-    rescueTimeout = null;
-    countdownInterval = null;
-
-    document.getElementById("message").textContent = "";
-    document.getElementById("finalScore").textContent =
-        "Tu puntuación: " + score;
-
-    document.getElementById("gameOver").style.display = "block";
-    document.getElementById("pauseOverlay").style.display = "none";
-    document.getElementById("pauseButton").style.display = "none";
-
-}
-
-// ===================================
-// 🏆 RÉCORDS
-// ===================================
-
+// =====================================
+// 💾 GUARDADO
+// =====================================
+
+const SAVE_KEY = "neon_escape_2_save";
 const RECORD_KEY = "emilionionstudios_neon_records";
 
-function getRecords() {
-    let records = [];
+const defaultSave = {
+ coins:0,
+ totalCoins:0,
+ totalScore:0,
+ games:0,
+ best:0,
+ xp:0,
+ ship:0,
+ ownedShips:[0],
+ world:"space",
+ achievements:[],
+ missionDate:"",
+ missions:{games:0,coins:0,powers:0,score:0}
+};
 
-    try {
-        records = JSON.parse(localStorage.getItem(RECORD_KEY)) || [];
-    } catch (error) {
-        records = [];
-    }
+let data = loadSave();
 
-    records = records.filter(record =>
-        record &&
-        typeof record.name === "string" &&
-        Number.isFinite(Number(record.score)) &&
-        record.name.toLowerCase() !== "emilio nuñez"
-    );
-
-    records.push({
-        name: "Emilio Nuñez",
-        score: 50000000
-    });
-
-    records.sort((a, b) => b.score - a.score);
-
-    return records.slice(0, 5);
+function loadSave(){
+ try{
+  const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+  return {...defaultSave,...saved};
+ }catch(e){
+  return {...defaultSave,ownedShips:[0],achievements:[],missions:{...defaultSave.missions}};
+ }
 }
 
-function showRecords() {
-    const records = getRecords();
-    const list = document.getElementById("recordList");
-
-    list.innerHTML = "";
-
-    records.forEach((record, index) => {
-        const row = document.createElement("div");
-        row.className = "record";
-
-        const name = document.createElement("span");
-        name.textContent = (index + 1) + ". " + record.name;
-
-        const points = document.createElement("span");
-        points.textContent = Number(record.score).toLocaleString("es-DO");
-
-        row.appendChild(name);
-        row.appendChild(points);
-        list.appendChild(row);
-    });
+function saveData(){
+ localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+ updateDisplays();
 }
 
-function saveRecord() {
-    const nameInput = document.getElementById("nameInput");
-    let name = nameInput.value.trim();
-
-    if (!name) {
-        name = "Jugador";
-    }
-
-    if (name.toLowerCase() === "emilio nuñez") {
-        alert("Ese puesto está reservado 😎");
-        return;
-    }
-
-    const records = getRecords();
-
-    records.push({
-        name: name.substring(0, 15),
-        score: Math.min(score, 49999999)
-    });
-
-    records.sort((a, b) => b.score - a.score);
-
-    localStorage.setItem(
-        RECORD_KEY,
-        JSON.stringify(records.slice(0, 5))
-    );
-
-    nameInput.value = "";
-    document.getElementById("gameOver").style.display = "none";
-    document.getElementById("menu").style.display = "block";
-
-    showRecords();
+function updateDisplays(){
+ document.getElementById("coinsDisplay").textContent="💰 Monedas: "+data.coins;
+ document.getElementById("levelDisplay").textContent="Nivel: "+getLevel();
+ document.getElementById("shopCoins").textContent=data.coins;
 }
 
-// ===================================
-// ⌨️ CONTROLES DEL TECLADO
-// ===================================
+function getLevel(){
+ return Math.floor(data.xp/100)+1;
+}
 
-document.addEventListener("keydown", event => {
-    if (event.code === "Space") {
-        event.preventDefault();
+// =====================================
+// 🚀 NAVES Y TIENDA
+// =====================================
 
-        const menu = document.getElementById("menu");
+const ships=[
+ {name:"Nave clásica",icon:"🚀",price:0},
+ {name:"Nave azul",icon:"🛸",price:40},
+ {name:"Nave de fuego",icon:"🔥",price:100},
+ {name:"Nave fantasma",icon:"👻",price:180},
+ {name:"Nave dorada",icon:"🌟",price:300},
+ {name:"Nave alienígena",icon:"👾",price:450},
+ {name:"Nave galáctica",icon:"🌌",price:650},
+ {name:"Nave secreta",icon:"💠",price:900}
+];
 
-        if (!playing && menu.style.display !== "none") {
-            startGame();
-        }
+function renderShop(){
+ const grid=document.getElementById("shipGrid");
+ grid.innerHTML="";
 
-        return;
-    }
+ ships.forEach((ship,index)=>{
+  const owned=data.ownedShips.includes(index);
+  const card=document.createElement("div");
+  card.className="shipCard";
 
-    if (event.key.toLowerCase() === "p") {
-        event.preventDefault();
-        pauseGame();
-        return;
-    }
+  const icon=document.createElement("div");
+  icon.className="shipIcon";
+  icon.textContent=ship.icon;
 
-    if (event.key === "ArrowLeft") {
-        event.preventDefault();
-        move(-1);
-    }
+  const name=document.createElement("strong");
+  name.textContent=ship.name;
 
-    if (event.key === "ArrowRight") {
-        event.preventDefault();
-        move(1);
-    }
+  const price=document.createElement("small");
+  price.textContent=owned?"Desbloqueada":"Precio: "+ship.price+" monedas";
+
+  const button=document.createElement("button");
+
+  if(data.ship===index){
+   button.textContent="EQUIPADA";
+   button.disabled=true;
+  }else if(owned){
+   button.textContent="EQUIPAR";
+   button.onclick=()=>equipShip(index);
+  }else{
+   button.textContent="COMPRAR";
+   button.disabled=data.coins<ship.price;
+   button.onclick=()=>buyShip(index);
+  }
+
+  card.append(icon,name,price,button);
+  grid.appendChild(card);
+ });
+}
+
+function buyShip(index){
+ const ship=ships[index];
+ if(data.ownedShips.includes(index)||data.coins<ship.price)return;
+
+ data.coins-=ship.price;
+ data.ownedShips.push(index);
+ data.ship=index;
+ saveData();
+ renderShop();
+ updatePlayer();
+ checkAchievements();
+}
+
+function equipShip(index){
+ if(!data.ownedShips.includes(index))return;
+ data.ship=index;
+ saveData();
+ renderShop();
+ updatePlayer();
+}
+
+function updatePlayer(){
+ document.getElementById("player").textContent=ships[data.ship].icon;
+}
+
+// =====================================
+// 🌍 MUNDOS
+// =====================================
+
+const worlds={
+ space:{background:"linear-gradient(#090d28,#11113b)",border:"#00eaff"},
+ city:{background:"linear-gradient(#190d38,#321044)",border:"#d05cff"},
+ ice:{background:"linear-gradient(#092c4a,#174b70)",border:"#8eeaff"},
+ lava:{background:"linear-gradient(#360d13,#6b1d0a)",border:"#ff6633"}
+};
+
+function changeWorld(world){
+ data.world=world;
+ const game=document.getElementById("game");
+ game.style.background=worlds[world].background;
+ game.style.borderColor=worlds[world].border;
+ saveData();
+}
+
+// =====================================
+// 🎁 RECOMPENSA DIARIA
+// =====================================
+
+function dailyReward(){
+ const today=new Date().toLocaleDateString("en-CA");
+
+ if(localStorage.getItem("neon_daily_reward")===today){
+  alert("¡Ya reclamaste tu recompensa de hoy! Vuelve mañana.");
+  return;
+ }
+
+ const reward=50;
+ data.coins+=reward;
+ data.totalCoins+=reward;
+
+ localStorage.setItem("neon_daily_reward",today);
+ saveData();
+
+ alert("🎁 ¡Recibiste "+reward+" monedas!");
+ checkAchievements();
+}
+
+// =====================================
+// 📋 MISIONES DIARIAS
+// =====================================
+
+function resetMissionsIfNeeded(){
+ const today=new Date().toLocaleDateString("en-CA");
+
+ if(data.missionDate!==today){
+  data.missionDate=today;
+  data.missions={games:0,coins:0,powers:0,score:0};
+  saveData();
+ }
+}
+
+function renderMissions(){
+ resetMissionsIfNeeded();
+
+ const missions=[
+  ["games","Juega 3 partidas",3],
+  ["coins","Recoge 15 monedas",15],
+  ["powers","Consigue 3 poderes",3],
+  ["score","Consigue 100 puntos en una partida",100]
+ ];
+
+ const list=document.getElementById("missionsList");
+ list.innerHTML="";
+
+ missions.forEach(([key,label,target])=>{
+  const progress=Math.min(data.missions[key]||0,target);
+  const item=document.createElement("p");
+  item.textContent=(progress>=target?"✅ ":"🎯 ")+label+" ("+progress+"/"+target+")";
+  list.appendChild(item);
+ });
+}
+
+// =====================================
+// 🏆 LOGROS
+// =====================================
+
+const achievements=[
+ ["first","Primera partida","Juega una partida."],
+ ["coins100","Ahorrista","Consigue 100 monedas en total."],
+ ["games10","Veterano","Juega 10 partidas."],
+ ["score100","Velocista","Consigue 100 puntos en una partida."],
+ ["ships3","Coleccionista","Desbloquea 3 naves."],
+ ["powers5","Superpoder","Recoge 5 poderes."]
+];
+
+function unlockAchievement(id){
+ if(data.achievements.includes(id))return;
+
+ data.achievements.push(id);
+ alert("🏆 ¡LOGRO DESBLOQUEADO!");
+ saveData();
+}
+
+function checkAchievements(){
+ if(data.games>=1)unlockAchievement("first");
+ if(data.totalCoins>=100)unlockAchievement("coins100");
+ if(data.games>=10)unlockAchievement("games10");
+ if(data.best>=100)unlockAchievement("score100");
+ if(data.ownedShips.length>=3)unlockAchievement("ships3");
+ if(powerCount>=5)unlockAchievement("powers5");
+}
+
+function renderAchievements(){
+ const list=document.getElementById("achievementsList");
+ list.innerHTML="";
+
+ achievements.forEach(([id,name,description])=>{
+  const item=document.createElement("p");
+  const unlocked=data.achievements.includes(id);
+  item.textContent=(unlocked?"🏆 ":"🔒 ")+name+" — "+description;
+  list.appendChild(item);
+ });
+}
+
+// =====================================
+// 📊 ESTADÍSTICAS
+// =====================================
+
+function renderStats(){
+ document.getElementById("statGames").textContent=data.games;
+ document.getElementById("statCoins").textContent=data.totalCoins;
+ document.getElementById("statDistance").textContent=data.totalScore;
+ document.getElementById("statBest").textContent=data.best;
+}
+
+// =====================================
+// 🎵 40 MELODÍAS ORIGINALES
+// =====================================
+
+const trackNames=[
+"Neon Dreams","Cyber Rush","Galaxy Lights","Digital Energy",
+"Night Runner","Electric Sky","Future Bounce","Pixel Storm",
+"Neon Pulse","Space Adventure","Crystal Beat","Turbo Galaxy",
+"Cyber Waves","Dream Circuit","Infinite Power","Blue Horizon",
+"Laser World","Starlight Drive","Electric Motion","Quantum Jump",
+"Neon Velocity","Cosmic Runner","Digital Sunset","Hyper Space",
+"Arcade Nights","Future Vision","Light Speed","Gravity Beats",
+"Skyline Rush","Pixel Galaxy","Electric Dreams","Nova Pulse",
+"Cyber Legend","Star Chaser","Neon Horizon","Turbo Lights",
+"Moonlight Drive","Galaxy Bounce","Infinity Run","Final Escape"
+];
+
+let audioContext=null,masterGain=null;
+let currentTrack=0,musicPlaying=false,musicMuted=false;
+let musicTimer=null,musicStep=0,volumeValue=.35;
+
+function initAudio(){
+ if(!audioContext){
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  audioContext=new AC();
+  masterGain=audioContext.createGain();
+  masterGain.gain.value=musicMuted?0:volumeValue;
+  masterGain.connect(audioContext.destination);
+ }
+ if(audioContext.state==="suspended")audioContext.resume();
+}
+
+function note(freq,duration,type,vol){
+ if(!audioContext||!masterGain||!musicPlaying||musicMuted)return;
+
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+
+ osc.type=type;
+ osc.frequency.value=freq;
+ gain.gain.setValueAtTime(vol,audioContext.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+
+ osc.connect(gain);
+ gain.connect(masterGain);
+ osc.start();
+ osc.stop(audioContext.currentTime+duration);
+}
+
+function musicTick(){
+ if(!musicPlaying||musicMuted)return;
+
+ // Cada canción tiene su propia combinación de notas.
+ const song=currentTrack;
+ const step=musicStep;
+ const root=180+((song*17)%150);
+ const variation=(song%7)+1;
+ const pattern=[0,2,4,variation,5,3,1,variation+2];
+ const index=pattern[step%pattern.length];
+ const frequency=root*Math.pow(2,index/12);
+
+ note(frequency,.25,"sawtooth",.035);
+
+ if(step%2===0)note(frequency*2,.11,"square",.009);
+ if(step%4===0)note(root/2,.4,"triangle",.045);
+
+ musicStep++;
+}
+
+function startMusic(){
+ initAudio();
+ if(!audioContext)return;
+
+ musicPlaying=true;
+ musicStep=0;
+ if(musicTimer)clearInterval(musicTimer);
+ musicTick();
+ musicTimer=setInterval(musicTick,260);
+ document.getElementById("musicPlayButton").textContent="⏸️";
+}
+
+function stopMusic(){
+ musicPlaying=false;
+ if(musicTimer)clearInterval(musicTimer);
+ musicTimer=null;
+ document.getElementById("musicPlayButton").textContent="▶️";
+}
+
+function toggleMusicPlay(){
+ if(musicPlaying)stopMusic();
+ else startMusic();
+}
+
+function toggleMute(){
+ musicMuted=!musicMuted;
+ document.getElementById("musicMute").textContent=musicMuted?"🔇":"🔊";
+
+ if(masterGain){
+  masterGain.gain.setTargetAtTime(
+   musicMuted?0:volumeValue,audioContext.currentTime,.04
+  );
+ }
+
+ if(musicMuted){
+  if(musicTimer)clearInterval(musicTimer);
+  musicTimer=null;
+ }else if(musicPlaying){
+  musicTick();
+  musicTimer=setInterval(musicTick,260);
+ }
+}
+
+function changeVolume(value){
+ volumeValue=Number(value)/100;
+ if(masterGain&&!musicMuted){
+  masterGain.gain.setTargetAtTime(volumeValue,audioContext.currentTime,.04);
+ }
+}
+
+function updateTrack(){
+ document.getElementById("trackName").textContent=
+  String(currentTrack+1).padStart(2,"0")+" - "+trackNames[currentTrack];
+ document.getElementById("trackSelect").value=currentTrack;
+}
+
+function selectTrack(value){
+ currentTrack=Number(value);
+ updateTrack();
+ if(musicPlaying&&!musicMuted)startMusic();
+ else musicStep=0;
+}
+
+function nextTrack(){
+ currentTrack=(currentTrack+1)%trackNames.length;
+ updateTrack();
+ if(musicPlaying&&!musicMuted)startMusic();
+}
+
+function previousTrack(){
+ currentTrack=(currentTrack-1+trackNames.length)%trackNames.length;
+ updateTrack();
+ if(musicPlaying&&!musicMuted)startMusic();
+}
+
+function toggleMusicPanel(){
+ const panel=document.getElementById("musicPanel");
+ panel.style.display=panel.style.display==="block"?"none":"block";
+}
+
+function loadTracks(){
+ const select=document.getElementById("trackSelect");
+ trackNames.forEach((name,index)=>{
+  const option=document.createElement("option");
+  option.value=index;
+  option.textContent=String(index+1).padStart(2,"0")+" - "+name;
+  select.appendChild(option);
+ });
+ updateTrack();
+}
+
+// =====================================
+// 🎮 JUEGO
+// =====================================
+
+let playerLane=1,obstacleLane=0,coinLane=2,powerLane=0;
+let score=0,playing=false,paused=false,rescueActive=false;
+let gameInterval=null,rescueTimeout=null,countdownInterval=null;
+let rescueDeadline=0,rescueRemaining=0;
+let powerType="",shield=false,magnet=false,doublePoints=false;
+let powerCount=0,tickCount=0;
+let mode="normal";
+
+const player=document.getElementById("player");
+const obstacle=document.getElementById("obstacle");
+const coin=document.getElementById("coin");
+const power=document.getElementById("power");
+
+function position(element,lane){
+ element.style.left=(lane*33.333)+"%";
+}
+
+function updatePositions(){
+ position(player,playerLane);
+ position(obstacle,obstacleLane);
+ position(coin,coinLane);
+ position(power,powerLane);
+}
+
+function randomLane(){
+ return Math.floor(Math.random()*3);
+}
+
+function updateScore(){
+ document.getElementById("score").textContent="Puntuación: "+score;
+}
+
+function addCoins(amount){
+ data.coins+=amount;
+ data.totalCoins+=amount;
+ data.missions.coins+=amount;
+ saveData();
+}
+
+function startGame(){
+ clearInterval(gameInterval);
+ clearTimeout(rescueTimeout);
+ clearInterval(countdownInterval);
+
+ initAudio();
+ if(!musicPlaying&&!musicMuted)startMusic();
+
+ mode=document.getElementById("modeSelect").value;
+ playing=true;
+ paused=false;
+ rescueActive=false;
+ shield=false;
+ magnet=false;
+ doublePoints=false;
+ score=0;
+ tickCount=0;
+ powerCount=0;
+
+ playerLane=1;
+ obstacleLane=randomLane();
+ coinLane=randomLane();
+ power.classList.add("hidden");
+
+ document.getElementById("menu").classList.add("hidden");
+ document.getElementById("gameOver").style.display="none";
+ document.getElementById("game").classList.remove("hidden");
+ document.getElementById("gameInfo").classList.remove("hidden");
+ document.getElementById("gameControls").classList.remove("hidden");
+ document.getElementById("message").textContent="";
+ document.getElementById("pauseOverlay").style.display="none";
+
+ updatePlayer();
+ updatePositions();
+ updateScore();
+ updateDisplays();
+
+ gameInterval=setInterval(gameTick,700);
+}
+
+function move(direction){
+ if(!playing||paused)return;
+
+ playerLane=Math.max(0,Math.min(2,playerLane+direction));
+ updatePositions();
+
+ if(rescueActive&&playerLane!==obstacleLane)rescuePlayer();
+}
+
+function gameTick(){
+ if(!playing||paused||rescueActive)return;
+
+ tickCount++;
+ const points=doublePoints?2:1;
+ score+=points;
+ updateScore();
+
+ // Moneda
+ if(playerLane===coinLane){
+  const gain=doublePoints?2:1;
+  addCoins(gain);
+  score+=doublePoints?10:5;
+  document.getElementById("message").textContent="🪙 ¡MONEDA RECOGIDA!";
+  coinLane=randomLane();
+ }
+
+ // Poderes
+ if(!power.classList.contains("hidden")&&playerLane===powerLane){
+  collectPower();
+ }
+
+ // Nuevas posiciones
+ obstacleLane=randomLane();
+ coinLane=randomLane();
+
+ if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
+
+ // Poder aparece ocasionalmente
+ if(tickCount%8===0&&power.classList.contains("hidden")){
+  powerLane=randomLane();
+  const powers=[
+   ["🛡️","shield"],
+   ["🧲","magnet"],
+   ["⚡","double"]
+  ];
+  const chosen=powers[Math.floor(Math.random()*powers.length)];
+  power.textContent=chosen[0];
+  powerType=chosen[1];
+  power.classList.remove("hidden");
+ }else if(tickCount%8!==0){
+  power.classList.add("hidden");
+ }
+
+ updatePositions();
+ updateScore();
+
+ // Velocidad progresiva en modo infinito
+ if(mode==="infinite"&&tickCount%15===0){
+  clearInterval(gameInterval);
+  gameInterval=setInterval(gameTick,Math.max(250,700-tickCount*3));
+ }
+
+ if(playerLane===obstacleLane)startRescue();
+}
+
+function collectPower(){
+ power.classList.add("hidden");
+ powerCount++;
+ data.missions.powers++;
+ saveData();
+
+ if(powerType==="shield"){
+  shield=true;
+  document.getElementById("message").textContent="🛡️ ¡ESCUDO ACTIVADO!";
+ }else if(powerType==="magnet"){
+  magnet=true;
+  document.getElementById("message").textContent="🧲 ¡IMÁN ACTIVADO!";
+ }else{
+  doublePoints=true;
+  document.getElementById("message").textContent="⚡ ¡DOBLE PUNTUACIÓN!";
+ }
+
+ setTimeout(()=>{
+  shield=false;
+  magnet=false;
+  doublePoints=false;
+ },7000);
+
+ checkAchievements();
+}
+
+// =====================================
+// ⚠️ CHOQUE Y ESCUDO
+// =====================================
+
+function startRescue(){
+ if(shield){
+  shield=false;
+  obstacleLane=(obstacleLane+1)%3;
+  updatePositions();
+  document.getElementById("message").textContent="🛡️ ¡EL ESCUDO TE SALVÓ!";
+  return;
+ }
+
+ rescueActive=true;
+ clearInterval(gameInterval);
+ gameInterval=null;
+ rescueRemaining=2000;
+ scheduleRescue(rescueRemaining);
+}
+
+function scheduleRescue(ms){
+ rescueRemaining=ms;
+ rescueDeadline=Date.now()+ms;
+ updateRescueMessage();
+
+ clearTimeout(rescueTimeout);
+ clearInterval(countdownInterval);
+
+ rescueTimeout=setTimeout(()=>{
+  if(rescueActive&&!paused)finishGame();
+ },ms);
+
+ countdownInterval=setInterval(updateRescueMessage,200);
+}
+
+function updateRescueMessage(){
+ if(!rescueActive||paused)return;
+ const seconds=Math.max(0,Math.ceil((rescueDeadline-Date.now())/1000));
+ document.getElementById("message").textContent="⚠️ ¡ESQUIVA! "+seconds;
+}
+
+function rescuePlayer(){
+ rescueActive=false;
+ clearTimeout(rescueTimeout);
+ clearInterval(countdownInterval);
+ rescueTimeout=null;
+ countdownInterval=null;
+ document.getElementById("message").textContent="✨ ¡TE SALVASTE!";
+ if(!paused&&playing)gameInterval=setInterval(gameTick,700);
+}
+
+// =====================================
+// ⏸️ PAUSA
+// =====================================
+
+function pauseGame(){
+ if(!playing)return;
+
+ if(!paused){
+  paused=true;
+  clearInterval(gameInterval);
+  gameInterval=null;
+
+  if(rescueActive){
+   rescueRemaining=Math.max(0,rescueDeadline-Date.now());
+   clearTimeout(rescueTimeout);
+   clearInterval(countdownInterval);
+  }
+
+  document.getElementById("pauseOverlay").style.display="flex";
+  document.getElementById("pauseButton").textContent="▶ CONTINUAR";
+ }else{
+  paused=false;
+  document.getElementById("pauseOverlay").style.display="none";
+  document.getElementById("pauseButton").textContent="⏸️ PAUSAR";
+
+  if(rescueActive)scheduleRescue(rescueRemaining);
+  else gameInterval=setInterval(gameTick,700);
+ }
+}
+
+// =====================================
+// 💥 FIN DE PARTIDA
+// =====================================
+
+function finishGame(){
+ playing=false;
+ paused=false;
+ rescueActive=false;
+
+ clearInterval(gameInterval);
+ clearTimeout(rescueTimeout);
+ clearInterval(countdownInterval);
+
+ data.games++;
+ data.totalScore+=score;
+ data.xp+=score;
+ data.best=Math.max(data.best,score);
+ data.missions.games++;
+ data.missions.score=Math.max(data.missions.score,score);
+
+ saveData();
+ checkAchievements();
+
+ document.getElementById("message").textContent="";
+ document.getElementById("finalScore").textContent="Tu puntuación: "+score;
+ document.getElementById("gameOver").style.display="block";
+ document.getElementById("pauseOverlay").style.display="none";
+ document.getElementById("gameControls").classList.add("hidden");
+
+ showRecords();
+ renderMissions();
+ renderAchievements();
+ renderStats();
+}
+
+function returnToMenu(){
+ document.getElementById("gameOver").style.display="none";
+ document.getElementById("game").classList.add("hidden");
+ document.getElementById("gameInfo").classList.add("hidden");
+ document.getElementById("menu").classList.remove("hidden");
+ document.getElementById("message").textContent="";
+ document.getElementById("gameControls").classList.add("hidden");
+}
+
+// =====================================
+// 🏆 RÉCORDS
+// =====================================
+
+function getRecords(){
+ let records=[];
+
+ try{
+  records=JSON.parse(localStorage.getItem(RECORD_KEY))||[];
+ }catch(e){records=[]}
+
+ records=records.filter(r=>
+  r&&typeof r.name==="string"&&Number.isFinite(Number(r.score))&&
+  r.name.toLowerCase()!=="emilio nuñez"
+ );
+
+ records.push({name:"Emilio Nuñez",score:50000000});
+ records.sort((a,b)=>b.score-a.score);
+ return records.slice(0,5);
+}
+
+function showRecords(){
+ const list=document.getElementById("recordList");
+ list.innerHTML="";
+
+ getRecords().forEach((record,index)=>{
+  const row=document.createElement("div");
+  row.className="record";
+
+  const name=document.createElement("span");
+  name.textContent=(index+1)+". "+record.name;
+
+  const points=document.createElement("span");
+  points.textContent=Number(record.score).toLocaleString("es-DO");
+
+  row.append(name,points);
+  list.appendChild(row);
+ });
+}
+
+function saveRecord(){
+ let name=document.getElementById("nameInput").value.trim()||"Jugador";
+
+ if(name.toLowerCase()==="emilio nuñez"){
+  alert("Ese puesto está reservado 😎");
+  return;
+ }
+
+ const records=getRecords();
+ records.push({name:name.substring(0,15),score:Math.min(score,49999999)});
+ records.sort((a,b)=>b.score-a.score);
+
+ localStorage.setItem(RECORD_KEY,JSON.stringify(records.slice(0,5)));
+ document.getElementById("nameInput").value="";
+ returnToMenu();
+ showRecords();
+}
+
+// =====================================
+// 🖥️ PANELES
+// =====================================
+
+const panels=["shopPanel","missionsPanel","statsPanel","achievementsPanel"];
+
+function openPanel(id){
+ closePanels();
+ document.getElementById(id).classList.remove("hidden");
+
+ if(id==="shopPanel")renderShop();
+ if(id==="missionsPanel")renderMissions();
+ if(id==="statsPanel")renderStats();
+ if(id==="achievementsPanel")renderAchievements();
+}
+
+function closePanels(){
+ panels.forEach(id=>document.getElementById(id).classList.add("hidden"));
+}
+
+// =====================================
+// ⌨️ TECLADO
+// =====================================
+
+document.addEventListener("keydown",event=>{
+ if(event.code==="Space"){
+  event.preventDefault();
+  if(!playing&&!document.getElementById("menu").classList.contains("hidden")){
+   startGame();
+  }
+  return;
+ }
+
+ if(event.key.toLowerCase()==="p"){
+  pauseGame();
+  return;
+ }
+
+ if(event.key==="ArrowLeft"){
+  event.preventDefault();
+  move(-1);
+ }
+
+ if(event.key==="ArrowRight"){
+  event.preventDefault();
+  move(1);
+ }
 });
 
-// ===================================
-// 🌌 INICIO
-// ===================================
+// =====================================
+// 🌌 INICIALIZACIÓN
+// =====================================
 
 loadTracks();
+updateDisplays();
+updatePlayer();
+changeWorld(data.world);
 showRecords();
-updatePositions();
-updateScore();
+renderMissions();
+renderAchievements();
+renderStats();
 
 </script>
 </body>
