@@ -982,7 +982,7 @@ records=records.filter(r=>
 r&&typeof r.name==="string"&&Number.isFinite(Number(r.score))&&
 r.name.toLowerCase()!=="emilio nuñez"
 );
-records.push({name:"Emilio Nuñez",score:50000000});
+records.push({name:"Emilio Nuñez",score:1000000000000});
 records.sort((a,b)=>b.score-a.score);
 return records.slice(0,5);
 }
