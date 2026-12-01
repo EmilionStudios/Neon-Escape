@@ -31,15 +31,18 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #menu{max-width:370px;margin:12px auto;padding:12px}
 #menu p{line-height:1.5}
 #game{width:310px;height:440px;margin:15px auto;position:relative;overflow:hidden;border:2px solid #00eaff;border-radius:15px;background:linear-gradient(#090d28,#11113b);box-shadow:0 0 25px #00eaff66}
-.lane{position:absolute;top:0;height:100%;width:1px;background:#ffffff20}
-#lane1{left:33.33%}#lane2{left:66.66%}
-.player,.obstacle,.power{position:absolute;width:33.33%;text-align:center;font-size:34px;transition:left .12s}
+.lane{position:absolute;top:0;height:100%;width:1px;background:#ffffff35}
+#lane1{left:20%}
+#lane2{left:40%}
+#lane3{left:60%}
+#lane4{left:80%}
+.player,.obstacle,.power{position:absolute;width:20%;text-align:center;font-size:30px;transition:left .12s}
 .player{bottom:25px;z-index:3;filter:drop-shadow(0 0 8px #00eaff)}
 .obstacle{top:80px;filter:drop-shadow(0 0 8px #ff315b)}
 .coin{
 position:absolute;
 top:220px;
-width:33.33%;
+width:20%;
 text-align:center;
 filter:drop-shadow(0 0 10px gold);
 z-index:2;
@@ -155,6 +158,8 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 <div id="game" class="hidden">
 <div class="lane" id="lane1"></div>
 <div class="lane" id="lane2"></div>
+<div class="lane" id="lane3"></div>
+<div class="lane" id="lane4"></div>
 <div class="player" id="player">🚀</div>
 <div class="obstacle" id="obstacle">💥</div>
 <div class="coin" id="coin"></div>
@@ -665,8 +670,8 @@ select.appendChild(option);
 updateTrack();
 }
 
-// JUEGO
-let playerLane=1,obstacleLane=0,coinLane=2,powerLane=0;
+// JUEGO - 5 CARRILES
+let playerLane=2,obstacleLane=0,coinLane=4,powerLane=0;
 let score=0,playing=false,paused=false,rescueActive=false;
 let gameInterval=null,rescueTimeout=null,countdownInterval=null;
 let rescueDeadline=0,rescueRemaining=0;
@@ -681,7 +686,7 @@ const coin=document.getElementById("coin");
 const power=document.getElementById("power");
 
 function position(element,lane){
-element.style.left=(lane*33.333)+"%";
+element.style.left=(lane*20)+"%";
 }
 
 function updatePositions(){
@@ -691,7 +696,9 @@ position(coin,coinLane);
 position(power,powerLane);
 }
 
-function randomLane(){return Math.floor(Math.random()*3)}
+function randomLane(){
+return Math.floor(Math.random()*5);
+}
 
 function updateScore(){
 document.getElementById("score").textContent="Puntuación: "+score;
@@ -715,7 +722,7 @@ score+=doublePoints?10:5;
 document.getElementById("message").textContent=
 magnet&&playerLane!==coinLane?"🧲 ¡EL IMÁN ATRajo UNA MONEDA!":"¡MONEDA RECOGIDA!";
 coinLane=randomLane();
-if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
+if(coinLane===obstacleLane)coinLane=(coinLane+1)%5;
 }
 
 function startGame(){
@@ -737,7 +744,7 @@ doublePoints=adminMode;
 score=0;
 tickCount=0;
 powerCount=0;
-playerLane=1;
+playerLane=2;
 obstacleLane=randomLane();
 coinLane=randomLane();
 power.classList.add("hidden");
@@ -762,7 +769,7 @@ gameInterval=setInterval(gameTick,700);
 
 function move(direction){
 if(!playing||paused)return;
-playerLane=Math.max(0,Math.min(2,playerLane+direction));
+playerLane=Math.max(0,Math.min(4,playerLane+direction));
 updatePositions();
 if(rescueActive&&playerLane!==obstacleLane)rescuePlayer();
 }
@@ -790,7 +797,7 @@ collectPower();
 
 obstacleLane=randomLane();
 coinLane=randomLane();
-if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
+if(coinLane===obstacleLane)coinLane=(coinLane+1)%5;
 
 if(tickCount%8===0&&power.classList.contains("hidden")){
 powerLane=randomLane();
@@ -865,7 +872,7 @@ checkAchievements();
 function startRescue(){
 if(shield){
 if(!adminMode)shield=false;
-obstacleLane=(obstacleLane+1)%3;
+obstacleLane=(obstacleLane+1)%5;
 updatePositions();
 document.getElementById("message").textContent="🛡️ ¡EL ESCUDO TE SALVÓ!";
 renderPowers();
