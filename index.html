@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -24,6 +23,7 @@ button:hover{background:#30366b}
 button:disabled{opacity:.4;cursor:not-allowed}
 .main{background:#006b83;font-weight:bold;padding:13px 25px}
 .purple{border-color:#b58cff;background:#302050}
+.adminButton{border-color:gold;color:#ffe66d;background:#302400}
 .topButtons{position:fixed;top:10px;z-index:30}
 #musicOpen{left:10px}
 #musicMute{right:10px}
@@ -76,6 +76,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .record{display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #ffffff18}
 footer{color:#7777a9;padding:25px;font-size:12px}
 .hidden{display:none!important}
+#adminStatus{color:#ffe66d;margin:8px;font-weight:bold}
 @media(max-width:360px){#game{width:290px}.panel{width:94%}}
 </style>
 </head>
@@ -129,6 +130,9 @@ footer{color:#7777a9;padding:25px;font-size:12px}
  <button onclick="openPanel('missionsPanel')">📋 MISIONES</button>
  <button onclick="openPanel('statsPanel')">📊 ESTADÍSTICAS</button>
  <button onclick="openPanel('achievementsPanel')">🏆 LOGROS</button>
+ <br>
+ <button class="adminButton" onclick="adminLogin()">👑 MODO ADMIN</button>
+ <div id="adminStatus"></div>
 </div>
 
 <div id="gameInfo" class="hidden">
@@ -173,7 +177,6 @@ footer{color:#7777a9;padding:25px;font-size:12px}
  <button onclick="startGame()">🔄 VOLVER A JUGAR</button>
 </div>
 
-<!-- TIENDA -->
 <div id="shopPanel" class="panel hidden">
  <h2>🚀 TIENDA DE NAVES</h2>
  <p>💰 Monedas: <strong id="shopCoins">0</strong></p>
@@ -181,14 +184,12 @@ footer{color:#7777a9;padding:25px;font-size:12px}
  <button onclick="closePanels()">CERRAR</button>
 </div>
 
-<!-- MISIONES -->
 <div id="missionsPanel" class="panel hidden">
  <h2>📋 MISIONES</h2>
  <div id="missionsList"></div>
  <button onclick="closePanels()">CERRAR</button>
 </div>
 
-<!-- ESTADÍSTICAS -->
 <div id="statsPanel" class="panel hidden">
  <h2>📊 ESTADÍSTICAS</h2>
  <div class="statsGrid">
@@ -200,7 +201,6 @@ footer{color:#7777a9;padding:25px;font-size:12px}
  <button onclick="closePanels()">CERRAR</button>
 </div>
 
-<!-- LOGROS -->
 <div id="achievementsPanel" class="panel hidden">
  <h2>🏆 LOGROS</h2>
  <div id="achievementsList"></div>
@@ -242,7 +242,13 @@ let data = loadSave();
 function loadSave(){
  try{
   const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-  return {...defaultSave,...saved};
+  return {
+   ...defaultSave,
+   ...saved,
+   ownedShips:saved?.ownedShips||[0],
+   achievements:saved?.achievements||[],
+   missions:{...defaultSave.missions,...(saved?.missions||{})}
+  };
  }catch(e){
   return {...defaultSave,ownedShips:[0],achievements:[],missions:{...defaultSave.missions}};
  }
@@ -261,6 +267,52 @@ function updateDisplays(){
 
 function getLevel(){
  return Math.floor(data.xp/100)+1;
+}
+
+// =====================================
+// 👑 ADMINISTRADOR
+// =====================================
+
+// IMPORTANTE: Esta contraseña está en el código público.
+// Es un desbloqueo local, NO una autenticación segura.
+
+const ADMIN_PASSWORD = "NEON_ADMIN_7xK9pQ2mV8zL4wR6tY1aB5nH3cF0sD";
+let adminMode = false;
+
+function adminLogin(){
+ const password=prompt("👑 Introduce la contraseña de administrador:");
+
+ if(password===null)return;
+
+ if(password===ADMIN_PASSWORD){
+  adminMode=true;
+  applyAdminBenefits();
+
+  document.getElementById("adminStatus").textContent="👑 ADMIN ACTIVADO";
+  alert("¡ADMIN ACTIVADO! ¡Bienvenido, jefe! 😈");
+ }else{
+  alert("❌ Contraseña incorrecta.");
+ }
+}
+
+function applyAdminBenefits(){
+ if(!adminMode)return;
+
+ data.coins=999999999;
+ data.ownedShips=ships.map((ship,index)=>index);
+ data.achievements=achievements.map(item=>item[0]);
+
+ saveData();
+ renderShop();
+ renderAchievements();
+ updatePlayer();
+}
+
+function adminCheck(){
+ if(!adminMode)return false;
+
+ data.coins=999999999;
+ return true;
 }
 
 // =====================================
@@ -295,7 +347,7 @@ function renderShop(){
   name.textContent=ship.name;
 
   const price=document.createElement("small");
-  price.textContent=owned?"Desbloqueada":"Precio: "+ship.price+" monedas";
+  price.textContent=owned?"Desbloqueada":(adminMode?"GRATIS - ADMIN":"Precio: "+ship.price+" monedas");
 
   const button=document.createElement("button");
 
@@ -306,8 +358,8 @@ function renderShop(){
    button.textContent="EQUIPAR";
    button.onclick=()=>equipShip(index);
   }else{
-   button.textContent="COMPRAR";
-   button.disabled=data.coins<ship.price;
+   button.textContent=adminMode?"DESBLOQUEAR GRATIS":"COMPRAR";
+   button.disabled=!adminMode&&data.coins<ship.price;
    button.onclick=()=>buyShip(index);
   }
 
@@ -318,11 +370,15 @@ function renderShop(){
 
 function buyShip(index){
  const ship=ships[index];
- if(data.ownedShips.includes(index)||data.coins<ship.price)return;
+ if(data.ownedShips.includes(index))return;
 
- data.coins-=ship.price;
+ if(!adminMode&&data.coins<ship.price)return;
+
+ if(!adminMode)data.coins-=ship.price;
+
  data.ownedShips.push(index);
  data.ship=index;
+
  saveData();
  renderShop();
  updatePlayer();
@@ -353,10 +409,15 @@ const worlds={
 };
 
 function changeWorld(world){
+ if(!worlds[world])world="space";
+
  data.world=world;
+ document.getElementById("worldSelect").value=world;
+
  const game=document.getElementById("game");
  game.style.background=worlds[world].background;
  game.style.borderColor=worlds[world].border;
+
  saveData();
 }
 
@@ -372,14 +433,17 @@ function dailyReward(){
   return;
  }
 
- const reward=50;
- data.coins+=reward;
- data.totalCoins+=reward;
+ const reward=adminMode?0:50;
+
+ if(!adminMode){
+  data.coins+=reward;
+  data.totalCoins+=reward;
+ }
 
  localStorage.setItem("neon_daily_reward",today);
  saveData();
 
- alert("🎁 ¡Recibiste "+reward+" monedas!");
+ alert(adminMode?"👑 ¡Tienes monedas infinitas!":"🎁 ¡Recibiste "+reward+" monedas!");
  checkAchievements();
 }
 
@@ -440,6 +504,12 @@ function unlockAchievement(id){
 }
 
 function checkAchievements(){
+ if(adminMode){
+  data.achievements=achievements.map(item=>item[0]);
+  saveData();
+  return;
+ }
+
  if(data.games>=1)unlockAchievement("first");
  if(data.totalCoins>=100)unlockAchievement("coins100");
  if(data.games>=10)unlockAchievement("games10");
@@ -524,7 +594,6 @@ function note(freq,duration,type,vol){
 function musicTick(){
  if(!musicPlaying||musicMuted)return;
 
- // Cada canción tiene su propia combinación de notas.
  const song=currentTrack;
  const step=musicStep;
  const root=180+((song*17)%150);
@@ -669,9 +738,14 @@ function updateScore(){
 }
 
 function addCoins(amount){
- data.coins+=amount;
- data.totalCoins+=amount;
- data.missions.coins+=amount;
+ if(adminMode){
+  data.coins=999999999;
+ }else{
+  data.coins+=amount;
+  data.totalCoins+=amount;
+  data.missions.coins+=amount;
+ }
+
  saveData();
 }
 
@@ -707,6 +781,7 @@ function startGame(){
  document.getElementById("message").textContent="";
  document.getElementById("pauseOverlay").style.display="none";
 
+ changeWorld(data.world);
  updatePlayer();
  updatePositions();
  updateScore();
@@ -732,7 +807,6 @@ function gameTick(){
  score+=points;
  updateScore();
 
- // Moneda
  if(playerLane===coinLane){
   const gain=doublePoints?2:1;
   addCoins(gain);
@@ -741,18 +815,15 @@ function gameTick(){
   coinLane=randomLane();
  }
 
- // Poderes
  if(!power.classList.contains("hidden")&&playerLane===powerLane){
   collectPower();
  }
 
- // Nuevas posiciones
  obstacleLane=randomLane();
  coinLane=randomLane();
 
  if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
 
- // Poder aparece ocasionalmente
  if(tickCount%8===0&&power.classList.contains("hidden")){
   powerLane=randomLane();
   const powers=[
@@ -771,7 +842,6 @@ function gameTick(){
  updatePositions();
  updateScore();
 
- // Velocidad progresiva en modo infinito
  if(mode==="infinite"&&tickCount%15===0){
   clearInterval(gameInterval);
   gameInterval=setInterval(gameTick,Math.max(250,700-tickCount*3));
@@ -785,6 +855,15 @@ function collectPower(){
  powerCount++;
  data.missions.powers++;
  saveData();
+
+ if(adminMode){
+  shield=true;
+  magnet=true;
+  doublePoints=true;
+  document.getElementById("message").textContent="👑 ¡PODERES DE ADMIN!";
+  checkAchievements();
+  return;
+ }
 
  if(powerType==="shield"){
   shield=true;
