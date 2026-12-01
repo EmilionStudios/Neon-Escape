@@ -56,6 +56,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
 footer{color:#7777a9;padding:25px;font-size:12px}
 .hidden{display:none!important}
 #adminStatus{color:#ffe66d;margin:8px;font-weight:bold}
+.powerCard{background:#1b1b3b;border:1px solid #454577;border-radius:12px;padding:13px;margin:10px 0}
+.powerCard .powerIcon{font-size:36px;margin-bottom:5px}
+.powerCard strong{color:#00eaff}
+.powerCard p{margin:7px 0;color:#ccc}
+.powerStatus{display:block;margin-top:8px;font-weight:bold}
 @media(max-width:360px){#game{width:290px}.panel{width:94%}}
 </style>
 </head>
@@ -106,6 +111,7 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 <button onclick="openPanel('missionsPanel')">📋 MISIONES</button>
 <button onclick="openPanel('statsPanel')">📊 ESTADÍSTICAS</button>
 <button onclick="openPanel('achievementsPanel')">🏆 LOGROS</button>
+<button onclick="openPanel('powersPanel')">⚡ PODERES</button>
 <br>
 <button class="adminButton" onclick="adminLogin()">👑 MODO ADMIN</button>
 <div id="adminStatus"></div>
@@ -176,6 +182,43 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 <button onclick="closePanels()">CERRAR</button>
 </div>
 
+<!-- NUEVA PÁGINA DE PODERES -->
+<div id="powersPanel" class="panel hidden">
+<h2>⚡ CENTRO DE PODERES</h2>
+<p>¡Descubre las habilidades especiales de NEON ESCAPE!</p>
+
+<div class="powerCard">
+<div class="powerIcon">🛡️</div>
+<strong>ESCUDO</strong>
+<p>Te protege de un choque con obstáculos.</p>
+<span class="powerStatus" id="shieldStatus">🔴 INACTIVO</span>
+</div>
+
+<div class="powerCard">
+<div class="powerIcon">🧲</div>
+<strong>IMÁN</strong>
+<p>Atrae automáticamente las monedas.</p>
+<span class="powerStatus" id="magnetStatus">🔴 INACTIVO</span>
+</div>
+
+<div class="powerCard">
+<div class="powerIcon">⚡</div>
+<strong>DOBLE PUNTUACIÓN</strong>
+<p>Duplica los puntos y las monedas que consigues.</p>
+<span class="powerStatus" id="doubleStatus">🔴 INACTIVO</span>
+</div>
+
+<div class="powerCard">
+<div class="powerIcon">👑</div>
+<strong>PODER ADMIN</strong>
+<p>Permite mantener los tres poderes activos durante toda la partida.</p>
+<span class="powerStatus" id="adminPowerStatus">🔒 BLOQUEADO</span>
+</div>
+
+<button onclick="renderPowers()">🔄 ACTUALIZAR</button>
+<button onclick="closePanels()">🏠 VOLVER</button>
+</div>
+
 <div id="achievementsPanel" class="panel hidden">
 <h2>🏆 LOGROS</h2>
 <div id="achievementsList"></div>
@@ -190,9 +233,6 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 <footer>NEON ESCAPE 2.0 © 2026 · EMILIONSTUDIOS</footer>
 
 <script>
-// =====================================
-// 💾 GUARDADO
-// =====================================
 const SAVE_KEY="neon_escape_2_save";
 const RECORD_KEY="emilionionstudios_neon_records";
 
@@ -229,26 +269,20 @@ document.getElementById("levelDisplay").textContent="Nivel: "+getLevel();
 document.getElementById("shopCoins").textContent=data.coins;
 }
 
-function getLevel(){return Math.floor(data.xp/100)+1;}
+function getLevel(){return Math.floor(data.xp/100)+1}
 
-// =====================================
-// 👑 ADMINISTRADOR
-// =====================================
-// Aviso: la contraseña está en el código público.
-// Este modo es un desbloqueo local, no una autenticación segura.
-
+// ADMINISTRADOR
 const ADMIN_PASSWORD="NEON_ADMIN_7xK9pQ2mV8zL4wR6tY1aB5nH3cF0sD";
 let adminMode=false;
 
 function adminLogin(){
 const password=prompt("👑 Introduce la contraseña de administrador:");
 if(password===null)return;
-
 if(password===ADMIN_PASSWORD){
 adminMode=true;
 applyAdminBenefits();
 document.getElementById("adminStatus").textContent="👑 ADMIN ACTIVADO";
-alert("¡ADMIN ACTIVADO! ¡Bienvenido, jefe! 😈");
+alert("¡ADMIN ACTIVADO!");
 }else{
 alert("❌ Contraseña incorrecta.");
 }
@@ -265,6 +299,7 @@ doublePoints=true;
 saveData();
 renderShop();
 renderAchievements();
+renderPowers();
 updatePlayer();
 }
 
@@ -274,9 +309,7 @@ data.coins=999999999;
 return true;
 }
 
-// =====================================
-// 🚀 NAVES Y TIENDA
-// =====================================
+// NAVES Y TIENDA
 const ships=[
 {name:"Nave clásica",icon:"🚀",price:0},
 {name:"Nave azul",icon:"🛸",price:40},
@@ -345,9 +378,7 @@ const selected=ships[data.ship]||ships[0];
 document.getElementById("player").textContent=selected.icon;
 }
 
-// =====================================
-// 🌍 MUNDOS
-// =====================================
+// MUNDOS
 const worlds={
 space:{background:"linear-gradient(#090d28,#11113b)",border:"#00eaff"},
 city:{background:"linear-gradient(#190d38,#321044)",border:"#d05cff"},
@@ -365,9 +396,7 @@ game.style.borderColor=worlds[world].border;
 saveData();
 }
 
-// =====================================
-// 🎁 RECOMPENSA DIARIA
-// =====================================
+// RECOMPENSA DIARIA
 function dailyReward(){
 const today=new Date().toLocaleDateString("en-CA");
 if(localStorage.getItem("neon_daily_reward")===today){
@@ -385,9 +414,7 @@ alert(adminMode?"👑 ¡Tienes monedas infinitas!":"🎁 ¡Recibiste "+reward+" 
 checkAchievements();
 }
 
-// =====================================
-// 📋 MISIONES DIARIAS
-// =====================================
+// MISIONES
 function resetMissionsIfNeeded(){
 const today=new Date().toLocaleDateString("en-CA");
 if(data.missionDate!==today){
@@ -415,9 +442,7 @@ list.appendChild(item);
 });
 }
 
-// =====================================
-// 🏆 LOGROS
-// =====================================
+// LOGROS
 const achievements=[
 ["first","Primera partida","Juega una partida."],
 ["coins100","Ahorrista","Consigue 100 monedas en total."],
@@ -459,9 +484,7 @@ list.appendChild(item);
 });
 }
 
-// =====================================
-// 📊 ESTADÍSTICAS
-// =====================================
+// ESTADÍSTICAS
 function renderStats(){
 document.getElementById("statGames").textContent=data.games;
 document.getElementById("statCoins").textContent=data.totalCoins;
@@ -469,9 +492,7 @@ document.getElementById("statDistance").textContent=data.totalScore;
 document.getElementById("statBest").textContent=data.best;
 }
 
-// =====================================
-// 🎵 40 MELODÍAS ORIGINALES
-// =====================================
+// MÚSICA
 const trackNames=[
 "Neon Dreams","Cyber Rush","Galaxy Lights","Digital Energy",
 "Night Runner","Electric Sky","Future Bounce","Pixel Storm",
@@ -616,9 +637,7 @@ select.appendChild(option);
 updateTrack();
 }
 
-// =====================================
-// 🎮 JUEGO
-// =====================================
+// JUEGO
 let playerLane=1,obstacleLane=0,coinLane=2,powerLane=0;
 let score=0,playing=false,paused=false,rescueActive=false;
 let gameInterval=null,rescueTimeout=null,countdownInterval=null;
@@ -661,7 +680,6 @@ data.missions.coins+=amount;
 saveData();
 }
 
-// Recoge la moneda si estás en su carril o si el imán está activo.
 function collectCoin(){
 const gain=doublePoints?2:1;
 addCoins(gain);
@@ -709,6 +727,7 @@ updatePlayer();
 updatePositions();
 updateScore();
 updateDisplays();
+renderPowers();
 
 gameInterval=setInterval(gameTick,700);
 }
@@ -723,7 +742,6 @@ if(rescueActive&&playerLane!==obstacleLane)rescuePlayer();
 function gameTick(){
 if(!playing||paused||rescueActive)return;
 
-// El administrador conserva sus tres poderes durante toda la partida.
 if(adminMode){
 shield=true;
 magnet=true;
@@ -734,12 +752,10 @@ tickCount++;
 score+=doublePoints?2:1;
 updateScore();
 
-// El imán permite recoger monedas desde cualquier carril.
 if(playerLane===coinLane||magnet){
 collectCoin();
 }
 
-// Recoger poderes del escenario.
 if(!power.classList.contains("hidden")&&playerLane===powerLane){
 collectPower();
 }
@@ -765,6 +781,7 @@ power.classList.add("hidden");
 
 updatePositions();
 updateScore();
+renderPowers();
 
 if(mode==="infinite"&&tickCount%15===0){
 clearInterval(gameInterval);
@@ -786,6 +803,7 @@ magnet=true;
 doublePoints=true;
 document.getElementById("message").textContent="👑 ¡TODOS LOS PODERES ACTIVOS!";
 checkAchievements();
+renderPowers();
 return;
 }
 
@@ -802,25 +820,27 @@ doublePoints=true;
 document.getElementById("message").textContent="⚡ ¡DOBLE PUNTUACIÓN!";
 }
 
+renderPowers();
+
 powerTimeout=setTimeout(()=>{
 shield=false;
 magnet=false;
 doublePoints=false;
 powerTimeout=null;
+renderPowers();
 },7000);
 
 checkAchievements();
 }
 
-// =====================================
-// ⚠️ CHOQUE Y ESCUDO
-// =====================================
+// CHOQUE Y ESCUDO
 function startRescue(){
 if(shield){
 if(!adminMode)shield=false;
 obstacleLane=(obstacleLane+1)%3;
 updatePositions();
 document.getElementById("message").textContent="🛡️ ¡EL ESCUDO TE SALVÓ!";
+renderPowers();
 return;
 }
 
@@ -859,9 +879,7 @@ document.getElementById("message").textContent="✨ ¡TE SALVASTE!";
 if(!paused&&playing)gameInterval=setInterval(gameTick,700);
 }
 
-// =====================================
-// ⏸️ PAUSA
-// =====================================
+// PAUSA
 function pauseGame(){
 if(!playing)return;
 if(!paused){
@@ -884,9 +902,7 @@ else gameInterval=setInterval(gameTick,700);
 }
 }
 
-// =====================================
-// 💥 FIN DE PARTIDA
-// =====================================
+// FIN DE PARTIDA
 function finishGame(){
 playing=false;
 paused=false;
@@ -916,6 +932,7 @@ showRecords();
 renderMissions();
 renderAchievements();
 renderStats();
+renderPowers();
 }
 
 function returnToMenu(){
@@ -927,9 +944,7 @@ document.getElementById("message").textContent="";
 document.getElementById("gameControls").classList.add("hidden");
 }
 
-// =====================================
-// 🏆 RÉCORDS
-// =====================================
+// RÉCORDS
 function getRecords(){
 let records=[];
 try{
@@ -974,10 +989,23 @@ returnToMenu();
 showRecords();
 }
 
-// =====================================
-// 🖥️ PANELES
-// =====================================
-const panels=["shopPanel","missionsPanel","statsPanel","achievementsPanel"];
+// CENTRO DE PODERES
+function renderPowers(){
+document.getElementById("shieldStatus").textContent=
+shield?"🟢 ACTIVO":"🔴 INACTIVO";
+
+document.getElementById("magnetStatus").textContent=
+magnet?"🟢 ACTIVO":"🔴 INACTIVO";
+
+document.getElementById("doubleStatus").textContent=
+doublePoints?"🟢 ACTIVO":"🔴 INACTIVO";
+
+document.getElementById("adminPowerStatus").textContent=
+adminMode?"👑 DESBLOQUEADO":"🔒 BLOQUEADO";
+}
+
+// PANELES
+const panels=["shopPanel","missionsPanel","statsPanel","achievementsPanel","powersPanel"];
 
 function openPanel(id){
 closePanels();
@@ -986,15 +1014,14 @@ if(id==="shopPanel")renderShop();
 if(id==="missionsPanel")renderMissions();
 if(id==="statsPanel")renderStats();
 if(id==="achievementsPanel")renderAchievements();
+if(id==="powersPanel")renderPowers();
 }
 
 function closePanels(){
 panels.forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
-// =====================================
-// ⌨️ TECLADO
-// =====================================
+// TECLADO
 document.addEventListener("keydown",event=>{
 if(event.code==="Space"){
 event.preventDefault();
@@ -1017,9 +1044,7 @@ move(1);
 }
 });
 
-// =====================================
-// 🌌 INICIALIZACIÓN
-// =====================================
+// INICIALIZACIÓN
 loadTracks();
 updateDisplays();
 updatePlayer();
@@ -1028,6 +1053,7 @@ showRecords();
 renderMissions();
 renderAchievements();
 renderStats();
+renderPowers();
 </script>
 </body>
 </html>
