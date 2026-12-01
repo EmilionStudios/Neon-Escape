@@ -34,19 +34,88 @@ h1 {
     font-size: 12px;
 }
 
+button { font-family: inherit; cursor: pointer; }
+
 .music-button {
     position: fixed;
     top: 15px;
     right: 15px;
-    z-index: 20;
+    z-index: 30;
     padding: 11px 15px;
     background: #15152e;
     color: white;
     border: 1px solid #00eaff;
     border-radius: 12px;
-    cursor: pointer;
     font-size: 20px;
     box-shadow: 0 0 12px #00eaff66;
+}
+
+.music-open {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 30;
+    padding: 11px 13px;
+    background: #15152e;
+    color: white;
+    border: 1px solid #a477ff;
+    border-radius: 12px;
+    box-shadow: 0 0 12px #a477ff66;
+}
+
+#musicPanel {
+    display: none;
+    position: relative;
+    width: 310px;
+    margin: 15px auto;
+    padding: 15px;
+    border: 1px solid #a477ff;
+    border-radius: 14px;
+    background: #11112b;
+    box-shadow: 0 0 18px #8655ff55;
+    z-index: 10;
+}
+
+#musicPanel h2 {
+    color: #c4aaff;
+    margin: 5px;
+}
+
+#trackName {
+    color: #00f7ff;
+    margin: 15px 0;
+    font-weight: bold;
+    min-height: 20px;
+}
+
+.music-controls button {
+    background: #20204a;
+    color: white;
+    border: 1px solid #00eaff;
+    border-radius: 9px;
+    padding: 9px 12px;
+    margin: 3px;
+    font-size: 16px;
+}
+
+#trackSelect {
+    width: 100%;
+    padding: 9px;
+    border-radius: 8px;
+    background: #10102b;
+    color: white;
+    border: 1px solid #00eaff;
+    margin: 8px 0;
+}
+
+#volume {
+    width: 90%;
+    accent-color: #00eaff;
+}
+
+.volume-label {
+    font-size: 13px;
+    color: #aaaaff;
 }
 
 #game {
@@ -98,8 +167,6 @@ h1 {
     margin: 12px;
 }
 
-button { font-family: inherit; }
-
 .controls button, .main-button {
     background: #171737;
     border: 1px solid #00eaff;
@@ -107,7 +174,6 @@ button { font-family: inherit; }
     padding: 12px 22px;
     margin: 5px;
     border-radius: 10px;
-    cursor: pointer;
     font-size: 17px;
     box-shadow: 0 0 10px #00eaff44;
 }
@@ -118,6 +184,17 @@ button:hover { background: #26336b; }
     background: #006b83;
     font-weight: bold;
     padding: 14px 35px;
+}
+
+.pause-button {
+    background: #33245f !important;
+    border: 1px solid #b58cff !important;
+    color: white;
+    padding: 12px 28px;
+    margin: 8px;
+    border-radius: 10px;
+    font-size: 17px;
+    box-shadow: 0 0 12px #a477ff55;
 }
 
 #message {
@@ -172,22 +249,58 @@ footer {
     font-size: 12px;
 }
 
+#pauseOverlay {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background: #050510dd;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#pauseOverlay h2 {
+    color: #00f7ff;
+    font-size: 32px;
+    text-shadow: 0 0 15px #00eaff;
+}
+
 @media (max-width: 360px) {
-    #game, .records { width: 290px; }
+    #game, .records, #musicPanel { width: 290px; }
 }
 </style>
 </head>
 
 <body>
 
-<button class="music-button" id="musicButton" onclick="toggleMusic()">
-🔊
-</button>
+<button class="music-open" onclick="toggleMusicPanel()">🎵 MÚSICA</button>
+
+<button class="music-button" id="musicButton" onclick="toggleMute()">🔊</button>
 
 <header>
     <h1>NEON ESCAPE</h1>
     <div class="studio">EMILIONSTUDIOS</div>
 </header>
+
+<!-- REPRODUCTOR -->
+<div id="musicPanel">
+    <h2>🎧 NEON MUSIC PLAYER</h2>
+    <div id="trackName">01 - Neon Dreams</div>
+
+    <select id="trackSelect" onchange="selectTrack(this.value)"></select>
+
+    <div class="music-controls">
+        <button onclick="previousTrack()">⏮️</button>
+        <button id="musicPlayButton" onclick="toggleMusicPlay()">▶️</button>
+        <button onclick="nextTrack()">⏭️</button>
+    </div>
+
+    <p class="volume-label">🔊 VOLUMEN</p>
+    <input id="volume" type="range" min="0" max="100" value="45"
+           oninput="changeVolume(this.value)">
+    <p class="volume-label">40 melodías originales · EmilionStudios</p>
+</div>
 
 <div id="menu">
     <h2>🌌 Bienvenido</h2>
@@ -200,9 +313,16 @@ footer {
 <div id="game">
     <div class="lane" id="lane1"></div>
     <div class="lane" id="lane2"></div>
+
     <div class="player" id="player">🚀</div>
     <div class="obstacle" id="obstacle">💥</div>
     <div class="coin" id="coin">🪙</div>
+
+    <div id="pauseOverlay">
+        <h2>⏸️ PAUSA</h2>
+        <p>La partida está detenida.</p>
+        <button class="main-button" onclick="pauseGame()">▶ CONTINUAR</button>
+    </div>
 </div>
 
 <div id="message"></div>
@@ -211,6 +331,10 @@ footer {
     <button onclick="move(-1)">⬅️</button>
     <button onclick="move(1)">➡️</button>
 </div>
+
+<button class="pause-button" id="pauseButton" onclick="pauseGame()">
+    ⏸️ PAUSAR
+</button>
 
 <div id="gameOver">
     <h2>💥 GAME OVER</h2>
@@ -232,33 +356,69 @@ footer {
 </footer>
 
 <script>
-// ============================
-// 🎵 SISTEMA DE MÚSICA
-// ============================
+// ===================================
+// 🎵 40 MELODÍAS ORIGINALES
+// ===================================
+
+const trackNames = [
+"Neon Dreams", "Cyber Rush", "Galaxy Lights", "Digital Energy",
+"Night Runner", "Electric Sky", "Future Bounce", "Pixel Storm",
+"Neon Pulse", "Space Adventure", "Crystal Beat", "Turbo Galaxy",
+"Cyber Waves", "Dream Circuit", "Infinite Power", "Blue Horizon",
+"Laser World", "Starlight Drive", "Electric Motion", "Quantum Jump",
+"Neon Velocity", "Cosmic Runner", "Digital Sunset", "Hyper Space",
+"Arcade Nights", "Future Vision", "Light Speed", "Gravity Beats",
+"Skyline Rush", "Pixel Galaxy", "Electric Dreams", "Nova Pulse",
+"Cyber Legend", "Star Chaser", "Neon Horizon", "Turbo Lights",
+"Moonlight Drive", "Galaxy Bounce", "Infinity Run", "Final Escape"
+];
+
+// 8 melodías base originales.
+// Se combinan con diferentes tonalidades y ritmos.
+const melodies = [
+[0,2,4,2,5,4,2,1],
+[0,3,5,3,6,5,3,2],
+[0,4,2,5,3,6,4,2],
+[0,2,5,4,2,6,5,3],
+[0,3,2,6,4,2,5,3],
+[0,5,4,2,6,3,5,2],
+[0,2,3,5,4,6,3,2],
+[0,4,5,2,3,6,4,1]
+];
+
+const scale = [
+261.63, 293.66, 329.63, 349.23,
+392, 440, 493.88, 523.25
+];
 
 let audioContext = null;
-let musicEnabled = true;
+let masterGain = null;
+let currentTrack = 0;
+let musicPlaying = false;
+let musicMuted = false;
 let musicTimer = null;
 let musicStep = 0;
-let musicMode = "menu";
+let volumeValue = 0.45;
 
 function initAudio() {
     if (!audioContext) {
-        const AudioContextClass =
-            window.AudioContext || window.webkitAudioContext;
+        const AudioClass = window.AudioContext || window.webkitAudioContext;
 
-        if (AudioContextClass) {
-            audioContext = new AudioContextClass();
-        }
+        if (!AudioClass) return;
+
+        audioContext = new AudioClass();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = musicMuted ? 0 : volumeValue;
+        masterGain.connect(audioContext.destination);
     }
 
-    if (audioContext && audioContext.state === "suspended") {
+    if (audioContext.state === "suspended") {
         audioContext.resume();
     }
 }
 
-function playNote(frequency, duration, type = "sine", volume = 0.035) {
-    if (!audioContext || !musicEnabled) return;
+function playTone(frequency, duration, type, volume) {
+    if (!audioContext || !masterGain || !musicPlaying || musicMuted) return;
 
     const oscillator = audioContext.createOscillator();
     const gain = audioContext.createGain();
@@ -273,78 +433,186 @@ function playNote(frequency, duration, type = "sine", volume = 0.035) {
     );
 
     oscillator.connect(gain);
-    gain.connect(audioContext.destination);
+    gain.connect(masterGain);
 
     oscillator.start();
     oscillator.stop(audioContext.currentTime + duration);
 }
 
-const calmNotes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 392, 349.23];
-const arcadeNotes = [392, 523.25, 659.25, 523.25, 440, 587.33, 698.46, 587.33];
-
 function musicTick() {
-    if (!musicEnabled) return;
+    if (!musicPlaying || musicMuted) return;
 
-    if (musicMode === "menu") {
-        playNote(calmNotes[musicStep % calmNotes.length], 1.2, "sine", 0.025);
+    const melody = melodies[currentTrack % melodies.length];
 
-        if (musicStep % 4 === 0) {
-            playNote(130.81, 1.5, "triangle", 0.018);
-        }
-    } else {
-        playNote(arcadeNotes[musicStep % arcadeNotes.length], 0.28, "square", 0.018);
+    // Cada grupo de 5 canciones cambia de tonalidad.
+    const octaveShift = Math.floor(currentTrack / 8) % 3;
+    const root = 1 + (currentTrack % 5);
 
-        if (musicStep % 2 === 0) {
-            playNote(130.81, 0.15, "triangle", 0.025);
-        }
+    const noteIndex = melody[musicStep % melody.length];
+    const frequency = scale[noteIndex] * Math.pow(2, octaveShift - 1);
+
+    playTone(frequency, 0.24, "sawtooth", 0.045);
+
+    // Bajo suave cada cuatro pasos.
+    if (musicStep % 4 === 0) {
+        playTone(
+            65.41 * root,
+            0.42,
+            "triangle",
+            0.055
+        );
+    }
+
+    // Acentos electrónicos.
+    if (musicStep % 2 === 0) {
+        playTone(frequency * 2, 0.12, "square", 0.012);
     }
 
     musicStep++;
 }
 
-function setMusicMode(mode) {
-    musicMode = mode;
+function startMusic() {
+    initAudio();
+    if (!audioContext) return;
+
+    musicPlaying = true;
     musicStep = 0;
 
     if (musicTimer) clearInterval(musicTimer);
 
-    if (musicEnabled) {
+    musicTick();
+    musicTimer = setInterval(musicTick, 260);
+
+    document.getElementById("musicPlayButton").textContent = "⏸️";
+}
+
+function stopMusic() {
+    musicPlaying = false;
+
+    if (musicTimer) clearInterval(musicTimer);
+    musicTimer = null;
+
+    document.getElementById("musicPlayButton").textContent = "▶️";
+}
+
+function toggleMusicPlay() {
+    if (musicPlaying) {
+        stopMusic();
+    } else {
+        startMusic();
+    }
+}
+
+function toggleMute() {
+    musicMuted = !musicMuted;
+
+    document.getElementById("musicButton").textContent =
+        musicMuted ? "🔇" : "🔊";
+
+    if (masterGain) {
+        masterGain.gain.setTargetAtTime(
+            musicMuted ? 0 : volumeValue,
+            audioContext.currentTime,
+            0.04
+        );
+    }
+
+    if (musicMuted) {
+        if (musicTimer) clearInterval(musicTimer);
+        musicTimer = null;
+    } else if (musicPlaying) {
         musicTick();
-        musicTimer = setInterval(
-            musicTick,
-            mode === "menu" ? 850 : 300
+        musicTimer = setInterval(musicTick, 260);
+    }
+}
+
+function changeVolume(value) {
+    volumeValue = Number(value) / 100;
+
+    if (masterGain && !musicMuted) {
+        masterGain.gain.setTargetAtTime(
+            volumeValue,
+            audioContext.currentTime,
+            0.04
         );
     }
 }
 
-function toggleMusic() {
-    musicEnabled = !musicEnabled;
+function updateTrackName() {
+    document.getElementById("trackName").textContent =
+        String(currentTrack + 1).padStart(2, "0") +
+        " - " + trackNames[currentTrack];
 
-    document.getElementById("musicButton").textContent =
-        musicEnabled ? "🔊" : "🔇";
+    document.getElementById("trackSelect").value = currentTrack;
+}
 
-    if (musicEnabled) {
-        initAudio();
-        setMusicMode(musicMode);
+function selectTrack(value) {
+    currentTrack = Number(value);
+    updateTrackName();
+
+    if (musicPlaying && !musicMuted) {
+        startMusic();
     } else {
-        if (musicTimer) clearInterval(musicTimer);
-        musicTimer = null;
+        musicStep = 0;
     }
 }
 
-// ============================
+function nextTrack() {
+    currentTrack = (currentTrack + 1) % trackNames.length;
+    updateTrackName();
+
+    if (musicPlaying && !musicMuted) startMusic();
+}
+
+function previousTrack() {
+    currentTrack =
+        (currentTrack - 1 + trackNames.length) % trackNames.length;
+
+    updateTrackName();
+
+    if (musicPlaying && !musicMuted) startMusic();
+}
+
+function toggleMusicPanel() {
+    const panel = document.getElementById("musicPanel");
+
+    panel.style.display =
+        panel.style.display === "block" ? "none" : "block";
+}
+
+function loadTracks() {
+    const select = document.getElementById("trackSelect");
+
+    trackNames.forEach((name, index) => {
+        const option = document.createElement("option");
+        option.value = index;
+        option.textContent =
+            String(index + 1).padStart(2, "0") + " - " + name;
+
+        select.appendChild(option);
+    });
+
+    updateTrackName();
+}
+
+// ===================================
 // 🚀 SISTEMA DEL JUEGO
-// ============================
+// ===================================
 
 let playerLane = 1;
 let obstacleLane = 0;
 let coinLane = 2;
 let score = 0;
+
 let gameInterval = null;
 let rescueTimeout = null;
 let countdownInterval = null;
+
 let rescueActive = false;
 let playing = false;
+let paused = false;
+let rescueDeadline = 0;
+let rescueRemaining = 0;
 
 const player = document.getElementById("player");
 const obstacle = document.getElementById("obstacle");
@@ -371,13 +639,17 @@ function randomLane() {
 
 function startGame() {
     initAudio();
-    setMusicMode("game");
+
+    if (!musicPlaying && !musicMuted) {
+        startMusic();
+    }
 
     clearInterval(gameInterval);
     clearTimeout(rescueTimeout);
     clearInterval(countdownInterval);
 
     rescueActive = false;
+    paused = false;
     playing = true;
 
     score = 0;
@@ -392,6 +664,9 @@ function startGame() {
     document.getElementById("menu").style.display = "none";
     document.getElementById("gameOver").style.display = "none";
     document.getElementById("message").textContent = "";
+    document.getElementById("pauseOverlay").style.display = "none";
+    document.getElementById("pauseButton").style.display = "inline-block";
+    document.getElementById("pauseButton").textContent = "⏸️ PAUSAR";
 
     updatePositions();
     updateScore();
@@ -399,8 +674,47 @@ function startGame() {
     gameInterval = setInterval(gameTick, 700);
 }
 
-function move(direction) {
+// ===================================
+// ⏸️ PAUSA DEL JUEGO
+// ===================================
+
+function pauseGame() {
     if (!playing) return;
+
+    if (!paused) {
+        paused = true;
+
+        clearInterval(gameInterval);
+        gameInterval = null;
+
+        if (rescueActive) {
+            rescueRemaining = Math.max(0, rescueDeadline - Date.now());
+
+            clearTimeout(rescueTimeout);
+            clearInterval(countdownInterval);
+
+            rescueTimeout = null;
+            countdownInterval = null;
+        }
+
+        document.getElementById("pauseOverlay").style.display = "flex";
+        document.getElementById("pauseButton").textContent = "▶ CONTINUAR";
+    } else {
+        paused = false;
+
+        document.getElementById("pauseOverlay").style.display = "none";
+        document.getElementById("pauseButton").textContent = "⏸️ PAUSAR";
+
+        if (rescueActive) {
+            scheduleRescue(rescueRemaining);
+        } else {
+            gameInterval = setInterval(gameTick, 700);
+        }
+    }
+}
+
+function move(direction) {
+    if (!playing || paused) return;
 
     playerLane += direction;
 
@@ -415,7 +729,7 @@ function move(direction) {
 }
 
 function gameTick() {
-    if (!playing || rescueActive) return;
+    if (!playing || paused || rescueActive) return;
 
     score += 1;
 
@@ -443,34 +757,47 @@ function gameTick() {
     }
 }
 
-// ============================
+// ===================================
 // ⚠️ SEGUNDA OPORTUNIDAD
-// ============================
+// ===================================
 
 function startRescue() {
     rescueActive = true;
-
     clearInterval(gameInterval);
+    gameInterval = null;
 
-    let seconds = 2;
+    rescueRemaining = 2000;
+    scheduleRescue(rescueRemaining);
+}
+
+function scheduleRescue(milliseconds) {
+    rescueRemaining = milliseconds;
+    rescueDeadline = Date.now() + milliseconds;
+
+    updateRescueMessage();
+
+    clearTimeout(rescueTimeout);
+    clearInterval(countdownInterval);
+
+    rescueTimeout = setTimeout(() => {
+        if (rescueActive && !paused) {
+            finishGame();
+        }
+    }, milliseconds);
+
+    countdownInterval = setInterval(updateRescueMessage, 200);
+}
+
+function updateRescueMessage() {
+    if (!rescueActive || paused) return;
+
+    const seconds = Math.max(
+        0,
+        Math.ceil((rescueDeadline - Date.now()) / 1000)
+    );
 
     document.getElementById("message").textContent =
         "⚠️ ¡ESQUIVA! " + seconds;
-
-    countdownInterval = setInterval(() => {
-        seconds--;
-
-        if (seconds > 0) {
-            document.getElementById("message").textContent =
-                "⚠️ ¡ESQUIVA! " + seconds;
-        }
-    }, 1000);
-
-    rescueTimeout = setTimeout(() => {
-        if (rescueActive) {
-            finishGame();
-        }
-    }, 2000);
 }
 
 function rescuePlayer() {
@@ -479,36 +806,47 @@ function rescuePlayer() {
     clearTimeout(rescueTimeout);
     clearInterval(countdownInterval);
 
+    rescueTimeout = null;
+    countdownInterval = null;
+
     document.getElementById("message").textContent =
         "✨ ¡TE SALVASTE!";
 
-    gameInterval = setInterval(gameTick, 700);
+    if (!paused && playing) {
+        gameInterval = setInterval(gameTick, 700);
+    }
 }
 
-// ============================
+// ===================================
 // 💥 FIN DE PARTIDA
-// ============================
+// ===================================
 
 function finishGame() {
     playing = false;
+    paused = false;
     rescueActive = false;
 
     clearInterval(gameInterval);
     clearTimeout(rescueTimeout);
     clearInterval(countdownInterval);
 
+    gameInterval = null;
+    rescueTimeout = null;
+    countdownInterval = null;
+
     document.getElementById("message").textContent = "";
     document.getElementById("finalScore").textContent =
         "Tu puntuación: " + score;
 
     document.getElementById("gameOver").style.display = "block";
+    document.getElementById("pauseOverlay").style.display = "none";
+    document.getElementById("pauseButton").style.display = "none";
 
-    setMusicMode("menu");
 }
 
-// ============================
+// ===================================
 // 🏆 RÉCORDS
-// ============================
+// ===================================
 
 const RECORD_KEY = "emilionionstudios_neon_records";
 
@@ -592,16 +930,13 @@ function saveRecord() {
     document.getElementById("menu").style.display = "block";
 
     showRecords();
-    setMusicMode("menu");
 }
 
-// ============================
+// ===================================
 // ⌨️ CONTROLES DEL TECLADO
-// ============================
+// ===================================
 
 document.addEventListener("keydown", event => {
-
-    // ESPACIO = START
     if (event.code === "Space") {
         event.preventDefault();
 
@@ -614,7 +949,12 @@ document.addEventListener("keydown", event => {
         return;
     }
 
-    // MOVIMIENTO DEL COHETE
+    if (event.key.toLowerCase() === "p") {
+        event.preventDefault();
+        pauseGame();
+        return;
+    }
+
     if (event.key === "ArrowLeft") {
         event.preventDefault();
         move(-1);
@@ -626,16 +966,15 @@ document.addEventListener("keydown", event => {
     }
 });
 
-// ============================
+// ===================================
 // 🌌 INICIO
-// ============================
+// ===================================
 
+loadTracks();
 showRecords();
 updatePositions();
 updateScore();
-setMusicMode("menu");
 
 </script>
-
 </body>
 </html>
