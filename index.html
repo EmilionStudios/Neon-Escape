@@ -1,24 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NEON ESCAPE 2.0 | EmilionStudios</title>
-
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;background:radial-gradient(circle at top,#18204a,#050510 65%);
- color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden
-}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#18204a,#050510 65%);color:white;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}
 header{padding:20px 10px 8px}
 h1{color:#00f7ff;font-size:40px;text-shadow:0 0 12px #00eaff,0 0 25px #0066ff;margin-bottom:5px}
 .studio{color:#a7a7ff;letter-spacing:4px;font-size:12px}
 button,select{font-family:inherit;cursor:pointer}
-button{
- background:#171737;border:1px solid #00eaff;color:white;padding:10px 15px;
- margin:4px;border-radius:9px;font-size:14px;box-shadow:0 0 9px #00eaff33
-}
+button{background:#171737;border:1px solid #00eaff;color:white;padding:10px 15px;margin:4px;border-radius:9px;font-size:14px;box-shadow:0 0 9px #00eaff33}
 button:hover{background:#30366b}
 button:disabled{opacity:.4;cursor:not-allowed}
 .main{background:#006b83;font-weight:bold;padding:13px 25px}
@@ -27,30 +21,19 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .topButtons{position:fixed;top:10px;z-index:30}
 #musicOpen{left:10px}
 #musicMute{right:10px}
-.panel{
- width:min(94%,390px);margin:14px auto;padding:14px;background:#111127;
- border:1px solid #765cff;border-radius:13px;box-shadow:0 0 15px #765cff33
-}
+.panel{width:min(94%,390px);margin:14px auto;padding:14px;background:#111127;border:1px solid #765cff;border-radius:13px;box-shadow:0 0 15px #765cff33}
 .panel h2{color:#c4aaff;margin:5px 0 12px}
 #musicPanel{display:none;border-color:#00eaff}
-#musicPanel select,#worldSelect,#modeSelect{
- background:#10102b;color:white;border:1px solid #00eaff;border-radius:8px;padding:9px
-}
+#musicPanel select,#worldSelect,#modeSelect{background:#10102b;color:white;border:1px solid #00eaff;border-radius:8px;padding:9px}
 #musicPanel select{width:100%;margin:8px 0}
 #trackName{color:#00f7ff;min-height:20px;margin:10px}
 #volume{width:90%;accent-color:#00eaff}
 #menu{max-width:370px;margin:12px auto;padding:12px}
 #menu p{line-height:1.5}
-#game{
- width:310px;height:440px;margin:15px auto;position:relative;overflow:hidden;
- border:2px solid #00eaff;border-radius:15px;
- background:linear-gradient(#090d28,#11113b);box-shadow:0 0 25px #00eaff66
-}
+#game{width:310px;height:440px;margin:15px auto;position:relative;overflow:hidden;border:2px solid #00eaff;border-radius:15px;background:linear-gradient(#090d28,#11113b);box-shadow:0 0 25px #00eaff66}
 .lane{position:absolute;top:0;height:100%;width:1px;background:#ffffff20}
 #lane1{left:33.33%}#lane2{left:66.66%}
-.player,.obstacle,.coin,.power{
- position:absolute;width:33.33%;text-align:center;font-size:34px;transition:left .12s
-}
+.player,.obstacle,.coin,.power{position:absolute;width:33.33%;text-align:center;font-size:34px;transition:left .12s}
 .player{bottom:25px;z-index:3;filter:drop-shadow(0 0 8px #00eaff)}
 .obstacle{top:80px;filter:drop-shadow(0 0 8px #ff315b)}
 .coin{top:220px;filter:drop-shadow(0 0 8px gold)}
@@ -58,10 +41,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #score{font-size:21px;color:#00f7ff;margin:8px}
 #message{min-height:27px;color:#ffe66d;font-weight:bold}
 .controls button{font-size:20px;padding:10px 25px}
-#pauseOverlay{
- display:none;position:absolute;inset:0;z-index:10;background:#050510dd;
- align-items:center;justify-content:center;flex-direction:column
-}
+#pauseOverlay{display:none;position:absolute;inset:0;z-index:10;background:#050510dd;align-items:center;justify-content:center;flex-direction:column}
 #pauseOverlay h2{color:#00f7ff;font-size:32px;text-shadow:0 0 15px #00eaff}
 #gameOver{display:none;margin:15px auto}
 #nameInput{padding:10px;width:190px;border-radius:8px;border:1px solid #00eaff;background:#10102b;color:white;text-align:center}
@@ -72,7 +52,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .shipCard{background:#1b1b3b;border:1px solid #454577;border-radius:10px;padding:10px}
 .shipCard .shipIcon{font-size:30px}
 .shipCard small{display:block;color:#aaa;margin:5px}
-.worldButtons{display:flex;justify-content:center;flex-wrap:wrap}
 .record{display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #ffffff18}
 footer{color:#7777a9;padding:25px;font-size:12px}
 .hidden{display:none!important}
@@ -80,136 +59,132 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 @media(max-width:360px){#game{width:290px}.panel{width:94%}}
 </style>
 </head>
-
 <body>
 
 <button class="topButtons" id="musicOpen" onclick="toggleMusicPanel()">🎵 MÚSICA</button>
 <button class="topButtons" id="musicMute" onclick="toggleMute()">🔊</button>
 
 <header>
- <h1>NEON ESCAPE</h1>
- <div class="studio">EMILIONSTUDIOS · VERSION 2.0</div>
+<h1>NEON ESCAPE</h1>
+<div class="studio">EMILIONSTUDIOS · VERSION 2.0</div>
 </header>
 
 <div id="musicPanel" class="panel">
- <h2>🎧 NEON MUSIC PLAYER</h2>
- <div id="trackName">01 - Neon Dreams</div>
- <select id="trackSelect" onchange="selectTrack(this.value)"></select>
- <div>
-  <button onclick="previousTrack()">⏮️</button>
-  <button id="musicPlayButton" onclick="toggleMusicPlay()">▶️</button>
-  <button onclick="nextTrack()">⏭️</button>
- </div>
- <p>🔊 VOLUMEN</p>
- <input id="volume" type="range" min="0" max="100" value="35" oninput="changeVolume(this.value)">
- <small>40 melodías electrónicas originales generadas por el juego.</small>
+<h2>🎧 NEON MUSIC PLAYER</h2>
+<div id="trackName">01 - Neon Dreams</div>
+<select id="trackSelect" onchange="selectTrack(this.value)"></select>
+<div>
+<button onclick="previousTrack()">⏮️</button>
+<button id="musicPlayButton" onclick="toggleMusicPlay()">▶️</button>
+<button onclick="nextTrack()">⏭️</button>
+</div>
+<p>🔊 VOLUMEN</p>
+<input id="volume" type="range" min="0" max="100" value="35" oninput="changeVolume(this.value)">
+<small>40 melodías electrónicas originales generadas por el juego.</small>
 </div>
 
 <div id="menu">
- <h2>🌌 ¡Bienvenido a NEON ESCAPE!</h2>
- <p>Esquiva obstáculos, recoge monedas, consigue poderes y desbloquea nuevas naves.</p>
-
- <p>🌍 Mundo</p>
- <select id="worldSelect" onchange="changeWorld(this.value)">
-  <option value="space">🌌 Espacio</option>
-  <option value="city">🌆 Ciudad futurista</option>
-  <option value="ice">❄️ Planeta helado</option>
-  <option value="lava">🌋 Planeta volcánico</option>
- </select>
-
- <p>🎮 Modo de juego</p>
- <select id="modeSelect">
-  <option value="normal">⭐ Modo normal</option>
-  <option value="infinite">♾️ Modo infinito</option>
- </select>
- <br><br>
- <button class="main" onclick="startGame()">▶ JUGAR</button>
- <button onclick="dailyReward()">🎁 RECOMPENSA DIARIA</button>
- <br>
- <button onclick="openPanel('shopPanel')">🚀 TIENDA</button>
- <button onclick="openPanel('missionsPanel')">📋 MISIONES</button>
- <button onclick="openPanel('statsPanel')">📊 ESTADÍSTICAS</button>
- <button onclick="openPanel('achievementsPanel')">🏆 LOGROS</button>
- <br>
- <button class="adminButton" onclick="adminLogin()">👑 MODO ADMIN</button>
- <div id="adminStatus"></div>
+<h2>🌌 ¡Bienvenido a NEON ESCAPE!</h2>
+<p>Esquiva obstáculos, recoge monedas, consigue poderes y desbloquea nuevas naves.</p>
+<p>🌍 Mundo</p>
+<select id="worldSelect" onchange="changeWorld(this.value)">
+<option value="space">🌌 Espacio</option>
+<option value="city">🌆 Ciudad futurista</option>
+<option value="ice">❄️ Planeta helado</option>
+<option value="lava">🌋 Planeta volcánico</option>
+</select>
+<p>🎮 Modo de juego</p>
+<select id="modeSelect">
+<option value="normal">⭐ Modo normal</option>
+<option value="infinite">♾️ Modo infinito</option>
+</select>
+<br><br>
+<button class="main" onclick="startGame()">▶ JUGAR</button>
+<button onclick="dailyReward()">🎁 RECOMPENSA DIARIA</button>
+<br>
+<button onclick="openPanel('shopPanel')">🚀 TIENDA</button>
+<button onclick="openPanel('missionsPanel')">📋 MISIONES</button>
+<button onclick="openPanel('statsPanel')">📊 ESTADÍSTICAS</button>
+<button onclick="openPanel('achievementsPanel')">🏆 LOGROS</button>
+<br>
+<button class="adminButton" onclick="adminLogin()">👑 MODO ADMIN</button>
+<div id="adminStatus"></div>
 </div>
 
 <div id="gameInfo" class="hidden">
- <div id="score">Puntuación: 0</div>
- <div id="coinsDisplay">💰 Monedas: 0</div>
- <div id="levelDisplay">Nivel: 1</div>
+<div id="score">Puntuación: 0</div>
+<div id="coinsDisplay">💰 Monedas: 0</div>
+<div id="levelDisplay">Nivel: 1</div>
 </div>
 
 <div id="game" class="hidden">
- <div class="lane" id="lane1"></div>
- <div class="lane" id="lane2"></div>
- <div class="player" id="player">🚀</div>
- <div class="obstacle" id="obstacle">💥</div>
- <div class="coin" id="coin">🪙</div>
- <div class="power hidden" id="power">🛡️</div>
-
- <div id="pauseOverlay">
-  <h2>⏸️ PAUSA</h2>
-  <p>Tu partida está detenida.</p>
-  <button class="main" onclick="pauseGame()">▶ CONTINUAR</button>
- </div>
+<div class="lane" id="lane1"></div>
+<div class="lane" id="lane2"></div>
+<div class="player" id="player">🚀</div>
+<div class="obstacle" id="obstacle">💥</div>
+<div class="coin" id="coin">🪙</div>
+<div class="power hidden" id="power">🛡️</div>
+<div id="pauseOverlay">
+<h2>⏸️ PAUSA</h2>
+<p>Tu partida está detenida.</p>
+<button class="main" onclick="pauseGame()">▶ CONTINUAR</button>
+</div>
 </div>
 
 <div id="message"></div>
 
 <div id="gameControls" class="hidden">
- <div class="controls">
-  <button onclick="move(-1)">⬅️</button>
-  <button onclick="move(1)">➡️</button>
- </div>
- <button class="purple" id="pauseButton" onclick="pauseGame()">⏸️ PAUSAR</button>
+<div class="controls">
+<button onclick="move(-1)">⬅️</button>
+<button onclick="move(1)">➡️</button>
+</div>
+<button class="purple" id="pauseButton" onclick="pauseGame()">⏸️ PAUSAR</button>
 </div>
 
 <div id="gameOver">
- <h2>💥 GAME OVER</h2>
- <p id="finalScore"></p>
- <input id="nameInput" maxlength="15" placeholder="Tu nombre">
- <br><br>
- <button class="main" onclick="saveRecord()">GUARDAR RÉCORD</button>
- <br>
- <button onclick="returnToMenu()">🏠 MENÚ PRINCIPAL</button>
- <button onclick="startGame()">🔄 VOLVER A JUGAR</button>
+<h2>💥 GAME OVER</h2>
+<p id="finalScore"></p>
+<input id="nameInput" maxlength="15" placeholder="Tu nombre">
+<br><br>
+<button class="main" onclick="saveRecord()">GUARDAR RÉCORD</button>
+<br>
+<button onclick="returnToMenu()">🏠 MENÚ PRINCIPAL</button>
+<button onclick="startGame()">🔄 VOLVER A JUGAR</button>
 </div>
 
 <div id="shopPanel" class="panel hidden">
- <h2>🚀 TIENDA DE NAVES</h2>
- <p>💰 Monedas: <strong id="shopCoins">0</strong></p>
- <div class="shipGrid" id="shipGrid"></div>
- <button onclick="closePanels()">CERRAR</button>
+<h2>🚀 TIENDA DE NAVES</h2>
+<p>💰 Monedas: <strong id="shopCoins">0</strong></p>
+<div class="shipGrid" id="shipGrid"></div>
+<button onclick="closePanels()">CERRAR</button>
 </div>
 
 <div id="missionsPanel" class="panel hidden">
- <h2>📋 MISIONES</h2>
- <div id="missionsList"></div>
- <button onclick="closePanels()">CERRAR</button>
+<h2>📋 MISIONES</h2>
+<div id="missionsList"></div>
+<button onclick="closePanels()">CERRAR</button>
 </div>
 
 <div id="statsPanel" class="panel hidden">
- <h2>📊 ESTADÍSTICAS</h2>
- <div class="statsGrid">
-  <div class="stat"><strong id="statGames">0</strong>Partidas</div>
-  <div class="stat"><strong id="statCoins">0</strong>Monedas ganadas</div>
-  <div class="stat"><strong id="statDistance">0</strong>Puntos acumulados</div>
-  <div class="stat"><strong id="statBest">0</strong>Mejor puntuación</div>
- </div>
- <button onclick="closePanels()">CERRAR</button>
+<h2>📊 ESTADÍSTICAS</h2>
+<div class="statsGrid">
+<div class="stat"><strong id="statGames">0</strong>Partidas</div>
+<div class="stat"><strong id="statCoins">0</strong>Monedas ganadas</div>
+<div class="stat"><strong id="statDistance">0</strong>Puntos acumulados</div>
+<div class="stat"><strong id="statBest">0</strong>Mejor puntuación</div>
+</div>
+<button onclick="closePanels()">CERRAR</button>
 </div>
 
 <div id="achievementsPanel" class="panel hidden">
- <h2>🏆 LOGROS</h2>
- <div id="achievementsList"></div>
- <button onclick="closePanels()">CERRAR</button>
+<h2>🏆 LOGROS</h2>
+<div id="achievementsList"></div>
+<button onclick="closePanels()">CERRAR</button>
 </div>
 
 <div class="panel">
- <h2>🏆 TOP 5 RÉCORDS</h2>
- <div id="recordList"></div>
+<h2>🏆 TOP 5 RÉCORDS</h2>
+<div id="recordList"></div>
 </div>
 
 <footer>NEON ESCAPE 2.0 © 2026 · EMILIONSTUDIOS</footer>
@@ -218,333 +193,285 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 // =====================================
 // 💾 GUARDADO
 // =====================================
+const SAVE_KEY="neon_escape_2_save";
+const RECORD_KEY="emilionionstudios_neon_records";
 
-const SAVE_KEY = "neon_escape_2_save";
-const RECORD_KEY = "emilionionstudios_neon_records";
-
-const defaultSave = {
- coins:0,
- totalCoins:0,
- totalScore:0,
- games:0,
- best:0,
- xp:0,
- ship:0,
- ownedShips:[0],
- world:"space",
- achievements:[],
- missionDate:"",
- missions:{games:0,coins:0,powers:0,score:0}
+const defaultSave={
+coins:0,totalCoins:0,totalScore:0,games:0,best:0,xp:0,
+ship:0,ownedShips:[0],world:"space",achievements:[],
+missionDate:"",missions:{games:0,coins:0,powers:0,score:0}
 };
 
-let data = loadSave();
+let data=loadSave();
 
 function loadSave(){
- try{
-  const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
-  return {
-   ...defaultSave,
-   ...saved,
-   ownedShips:saved?.ownedShips||[0],
-   achievements:saved?.achievements||[],
-   missions:{...defaultSave.missions,...(saved?.missions||{})}
-  };
- }catch(e){
-  return {...defaultSave,ownedShips:[0],achievements:[],missions:{...defaultSave.missions}};
- }
+try{
+const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
+return {
+...defaultSave,...saved,
+ownedShips:saved?.ownedShips||[0],
+achievements:saved?.achievements||[],
+missions:{...defaultSave.missions,...(saved?.missions||{})}
+};
+}catch(e){
+return {...defaultSave,ownedShips:[0],achievements:[],missions:{...defaultSave.missions}};
+}
 }
 
 function saveData(){
- localStorage.setItem(SAVE_KEY,JSON.stringify(data));
- updateDisplays();
+localStorage.setItem(SAVE_KEY,JSON.stringify(data));
+updateDisplays();
 }
 
 function updateDisplays(){
- document.getElementById("coinsDisplay").textContent="💰 Monedas: "+data.coins;
- document.getElementById("levelDisplay").textContent="Nivel: "+getLevel();
- document.getElementById("shopCoins").textContent=data.coins;
+document.getElementById("coinsDisplay").textContent="💰 Monedas: "+data.coins;
+document.getElementById("levelDisplay").textContent="Nivel: "+getLevel();
+document.getElementById("shopCoins").textContent=data.coins;
 }
 
-function getLevel(){
- return Math.floor(data.xp/100)+1;
-}
+function getLevel(){return Math.floor(data.xp/100)+1;}
 
 // =====================================
 // 👑 ADMINISTRADOR
 // =====================================
+// Aviso: la contraseña está en el código público.
+// Este modo es un desbloqueo local, no una autenticación segura.
 
-// IMPORTANTE: Esta contraseña está en el código público.
-// Es un desbloqueo local, NO una autenticación segura.
-
-const ADMIN_PASSWORD = "NEON_ADMIN_7xK9pQ2mV8zL4wR6tY1aB5nH3cF0sD";
-let adminMode = false;
+const ADMIN_PASSWORD="NEON_ADMIN_7xK9pQ2mV8zL4wR6tY1aB5nH3cF0sD";
+let adminMode=false;
 
 function adminLogin(){
- const password=prompt("👑 Introduce la contraseña de administrador:");
+const password=prompt("👑 Introduce la contraseña de administrador:");
+if(password===null)return;
 
- if(password===null)return;
-
- if(password===ADMIN_PASSWORD){
-  adminMode=true;
-  applyAdminBenefits();
-
-  document.getElementById("adminStatus").textContent="👑 ADMIN ACTIVADO";
-  alert("¡ADMIN ACTIVADO! ¡Bienvenido, jefe! 😈");
- }else{
-  alert("❌ Contraseña incorrecta.");
- }
+if(password===ADMIN_PASSWORD){
+adminMode=true;
+applyAdminBenefits();
+document.getElementById("adminStatus").textContent="👑 ADMIN ACTIVADO";
+alert("¡ADMIN ACTIVADO! ¡Bienvenido, jefe! 😈");
+}else{
+alert("❌ Contraseña incorrecta.");
+}
 }
 
 function applyAdminBenefits(){
- if(!adminMode)return;
-
- data.coins=999999999;
- data.ownedShips=ships.map((ship,index)=>index);
- data.achievements=achievements.map(item=>item[0]);
-
- saveData();
- renderShop();
- renderAchievements();
- updatePlayer();
+if(!adminMode)return;
+data.coins=999999999;
+data.ownedShips=ships.map((ship,index)=>index);
+data.achievements=achievements.map(item=>item[0]);
+shield=true;
+magnet=true;
+doublePoints=true;
+saveData();
+renderShop();
+renderAchievements();
+updatePlayer();
 }
 
 function adminCheck(){
- if(!adminMode)return false;
-
- data.coins=999999999;
- return true;
+if(!adminMode)return false;
+data.coins=999999999;
+return true;
 }
 
 // =====================================
 // 🚀 NAVES Y TIENDA
 // =====================================
-
 const ships=[
- {name:"Nave clásica",icon:"🚀",price:0},
- {name:"Nave azul",icon:"🛸",price:40},
- {name:"Nave de fuego",icon:"🔥",price:100},
- {name:"Nave fantasma",icon:"👻",price:180},
- {name:"Nave dorada",icon:"🌟",price:300},
- {name:"Nave alienígena",icon:"👾",price:450},
- {name:"Nave galáctica",icon:"🌌",price:650},
- {name:"Nave secreta",icon:"💠",price:900}
+{name:"Nave clásica",icon:"🚀",price:0},
+{name:"Nave azul",icon:"🛸",price:40},
+{name:"Nave de fuego",icon:"🔥",price:100},
+{name:"Nave fantasma",icon:"👻",price:180},
+{name:"Nave dorada",icon:"🌟",price:300},
+{name:"Nave alienígena",icon:"👾",price:450},
+{name:"Nave galáctica",icon:"🌌",price:650},
+{name:"Nave secreta",icon:"💠",price:900}
 ];
 
 function renderShop(){
- const grid=document.getElementById("shipGrid");
- grid.innerHTML="";
-
- ships.forEach((ship,index)=>{
-  const owned=data.ownedShips.includes(index);
-  const card=document.createElement("div");
-  card.className="shipCard";
-
-  const icon=document.createElement("div");
-  icon.className="shipIcon";
-  icon.textContent=ship.icon;
-
-  const name=document.createElement("strong");
-  name.textContent=ship.name;
-
-  const price=document.createElement("small");
-  price.textContent=owned?"Desbloqueada":(adminMode?"GRATIS - ADMIN":"Precio: "+ship.price+" monedas");
-
-  const button=document.createElement("button");
-
-  if(data.ship===index){
-   button.textContent="EQUIPADA";
-   button.disabled=true;
-  }else if(owned){
-   button.textContent="EQUIPAR";
-   button.onclick=()=>equipShip(index);
-  }else{
-   button.textContent=adminMode?"DESBLOQUEAR GRATIS":"COMPRAR";
-   button.disabled=!adminMode&&data.coins<ship.price;
-   button.onclick=()=>buyShip(index);
-  }
-
-  card.append(icon,name,price,button);
-  grid.appendChild(card);
- });
+const grid=document.getElementById("shipGrid");
+grid.innerHTML="";
+ships.forEach((ship,index)=>{
+const owned=data.ownedShips.includes(index);
+const card=document.createElement("div");
+card.className="shipCard";
+const icon=document.createElement("div");
+icon.className="shipIcon";
+icon.textContent=ship.icon;
+const name=document.createElement("strong");
+name.textContent=ship.name;
+const price=document.createElement("small");
+price.textContent=owned?"Desbloqueada":(adminMode?"GRATIS - ADMIN":"Precio: "+ship.price+" monedas");
+const button=document.createElement("button");
+if(data.ship===index){
+button.textContent="EQUIPADA";
+button.disabled=true;
+}else if(owned){
+button.textContent="EQUIPAR";
+button.onclick=()=>equipShip(index);
+}else{
+button.textContent=adminMode?"DESBLOQUEAR GRATIS":"COMPRAR";
+button.disabled=!adminMode&&data.coins<ship.price;
+button.onclick=()=>buyShip(index);
+}
+card.append(icon,name,price,button);
+grid.appendChild(card);
+});
 }
 
 function buyShip(index){
- const ship=ships[index];
- if(data.ownedShips.includes(index))return;
-
- if(!adminMode&&data.coins<ship.price)return;
-
- if(!adminMode)data.coins-=ship.price;
-
- data.ownedShips.push(index);
- data.ship=index;
-
- saveData();
- renderShop();
- updatePlayer();
- checkAchievements();
+const ship=ships[index];
+if(!ship||data.ownedShips.includes(index))return;
+if(!adminMode&&data.coins<ship.price)return;
+if(!adminMode)data.coins-=ship.price;
+data.ownedShips.push(index);
+data.ship=index;
+saveData();
+renderShop();
+updatePlayer();
+checkAchievements();
 }
 
 function equipShip(index){
- if(!data.ownedShips.includes(index))return;
- data.ship=index;
- saveData();
- renderShop();
- updatePlayer();
+if(!data.ownedShips.includes(index))return;
+data.ship=index;
+saveData();
+renderShop();
+updatePlayer();
 }
 
 function updatePlayer(){
- document.getElementById("player").textContent=ships[data.ship].icon;
+const selected=ships[data.ship]||ships[0];
+document.getElementById("player").textContent=selected.icon;
 }
 
 // =====================================
 // 🌍 MUNDOS
 // =====================================
-
 const worlds={
- space:{background:"linear-gradient(#090d28,#11113b)",border:"#00eaff"},
- city:{background:"linear-gradient(#190d38,#321044)",border:"#d05cff"},
- ice:{background:"linear-gradient(#092c4a,#174b70)",border:"#8eeaff"},
- lava:{background:"linear-gradient(#360d13,#6b1d0a)",border:"#ff6633"}
+space:{background:"linear-gradient(#090d28,#11113b)",border:"#00eaff"},
+city:{background:"linear-gradient(#190d38,#321044)",border:"#d05cff"},
+ice:{background:"linear-gradient(#092c4a,#174b70)",border:"#8eeaff"},
+lava:{background:"linear-gradient(#360d13,#6b1d0a)",border:"#ff6633"}
 };
 
 function changeWorld(world){
- if(!worlds[world])world="space";
-
- data.world=world;
- document.getElementById("worldSelect").value=world;
-
- const game=document.getElementById("game");
- game.style.background=worlds[world].background;
- game.style.borderColor=worlds[world].border;
-
- saveData();
+if(!worlds[world])world="space";
+data.world=world;
+document.getElementById("worldSelect").value=world;
+const game=document.getElementById("game");
+game.style.background=worlds[world].background;
+game.style.borderColor=worlds[world].border;
+saveData();
 }
 
 // =====================================
 // 🎁 RECOMPENSA DIARIA
 // =====================================
-
 function dailyReward(){
- const today=new Date().toLocaleDateString("en-CA");
-
- if(localStorage.getItem("neon_daily_reward")===today){
-  alert("¡Ya reclamaste tu recompensa de hoy! Vuelve mañana.");
-  return;
- }
-
- const reward=adminMode?0:50;
-
- if(!adminMode){
-  data.coins+=reward;
-  data.totalCoins+=reward;
- }
-
- localStorage.setItem("neon_daily_reward",today);
- saveData();
-
- alert(adminMode?"👑 ¡Tienes monedas infinitas!":"🎁 ¡Recibiste "+reward+" monedas!");
- checkAchievements();
+const today=new Date().toLocaleDateString("en-CA");
+if(localStorage.getItem("neon_daily_reward")===today){
+alert("¡Ya reclamaste tu recompensa de hoy! Vuelve mañana.");
+return;
+}
+const reward=adminMode?0:50;
+if(!adminMode){
+data.coins+=reward;
+data.totalCoins+=reward;
+}
+localStorage.setItem("neon_daily_reward",today);
+saveData();
+alert(adminMode?"👑 ¡Tienes monedas infinitas!":"🎁 ¡Recibiste "+reward+" monedas!");
+checkAchievements();
 }
 
 // =====================================
 // 📋 MISIONES DIARIAS
 // =====================================
-
 function resetMissionsIfNeeded(){
- const today=new Date().toLocaleDateString("en-CA");
-
- if(data.missionDate!==today){
-  data.missionDate=today;
-  data.missions={games:0,coins:0,powers:0,score:0};
-  saveData();
- }
+const today=new Date().toLocaleDateString("en-CA");
+if(data.missionDate!==today){
+data.missionDate=today;
+data.missions={games:0,coins:0,powers:0,score:0};
+saveData();
+}
 }
 
 function renderMissions(){
- resetMissionsIfNeeded();
-
- const missions=[
-  ["games","Juega 3 partidas",3],
-  ["coins","Recoge 15 monedas",15],
-  ["powers","Consigue 3 poderes",3],
-  ["score","Consigue 100 puntos en una partida",100]
- ];
-
- const list=document.getElementById("missionsList");
- list.innerHTML="";
-
- missions.forEach(([key,label,target])=>{
-  const progress=Math.min(data.missions[key]||0,target);
-  const item=document.createElement("p");
-  item.textContent=(progress>=target?"✅ ":"🎯 ")+label+" ("+progress+"/"+target+")";
-  list.appendChild(item);
- });
+resetMissionsIfNeeded();
+const missions=[
+["games","Juega 3 partidas",3],
+["coins","Recoge 15 monedas",15],
+["powers","Consigue 3 poderes",3],
+["score","Consigue 100 puntos en una partida",100]
+];
+const list=document.getElementById("missionsList");
+list.innerHTML="";
+missions.forEach(([key,label,target])=>{
+const progress=Math.min(data.missions[key]||0,target);
+const item=document.createElement("p");
+item.textContent=(progress>=target?"✅ ":"🎯 ")+label+" ("+progress+"/"+target+")";
+list.appendChild(item);
+});
 }
 
 // =====================================
 // 🏆 LOGROS
 // =====================================
-
 const achievements=[
- ["first","Primera partida","Juega una partida."],
- ["coins100","Ahorrista","Consigue 100 monedas en total."],
- ["games10","Veterano","Juega 10 partidas."],
- ["score100","Velocista","Consigue 100 puntos en una partida."],
- ["ships3","Coleccionista","Desbloquea 3 naves."],
- ["powers5","Superpoder","Recoge 5 poderes."]
+["first","Primera partida","Juega una partida."],
+["coins100","Ahorrista","Consigue 100 monedas en total."],
+["games10","Veterano","Juega 10 partidas."],
+["score100","Velocista","Consigue 100 puntos en una partida."],
+["ships3","Coleccionista","Desbloquea 3 naves."],
+["powers5","Superpoder","Recoge 5 poderes."]
 ];
 
 function unlockAchievement(id){
- if(data.achievements.includes(id))return;
-
- data.achievements.push(id);
- alert("🏆 ¡LOGRO DESBLOQUEADO!");
- saveData();
+if(data.achievements.includes(id))return;
+data.achievements.push(id);
+alert("🏆 ¡LOGRO DESBLOQUEADO!");
+saveData();
 }
 
 function checkAchievements(){
- if(adminMode){
-  data.achievements=achievements.map(item=>item[0]);
-  saveData();
-  return;
- }
-
- if(data.games>=1)unlockAchievement("first");
- if(data.totalCoins>=100)unlockAchievement("coins100");
- if(data.games>=10)unlockAchievement("games10");
- if(data.best>=100)unlockAchievement("score100");
- if(data.ownedShips.length>=3)unlockAchievement("ships3");
- if(powerCount>=5)unlockAchievement("powers5");
+if(adminMode){
+data.achievements=achievements.map(item=>item[0]);
+saveData();
+return;
+}
+if(data.games>=1)unlockAchievement("first");
+if(data.totalCoins>=100)unlockAchievement("coins100");
+if(data.games>=10)unlockAchievement("games10");
+if(data.best>=100)unlockAchievement("score100");
+if(data.ownedShips.length>=3)unlockAchievement("ships3");
+if(powerCount>=5)unlockAchievement("powers5");
 }
 
 function renderAchievements(){
- const list=document.getElementById("achievementsList");
- list.innerHTML="";
-
- achievements.forEach(([id,name,description])=>{
-  const item=document.createElement("p");
-  const unlocked=data.achievements.includes(id);
-  item.textContent=(unlocked?"🏆 ":"🔒 ")+name+" — "+description;
-  list.appendChild(item);
- });
+const list=document.getElementById("achievementsList");
+list.innerHTML="";
+achievements.forEach(([id,name,description])=>{
+const item=document.createElement("p");
+const unlocked=data.achievements.includes(id);
+item.textContent=(unlocked?"🏆 ":"🔒 ")+name+" — "+description;
+list.appendChild(item);
+});
 }
 
 // =====================================
 // 📊 ESTADÍSTICAS
 // =====================================
-
 function renderStats(){
- document.getElementById("statGames").textContent=data.games;
- document.getElementById("statCoins").textContent=data.totalCoins;
- document.getElementById("statDistance").textContent=data.totalScore;
- document.getElementById("statBest").textContent=data.best;
+document.getElementById("statGames").textContent=data.games;
+document.getElementById("statCoins").textContent=data.totalCoins;
+document.getElementById("statDistance").textContent=data.totalScore;
+document.getElementById("statBest").textContent=data.best;
 }
 
 // =====================================
 // 🎵 40 MELODÍAS ORIGINALES
 // =====================================
-
 const trackNames=[
 "Neon Dreams","Cyber Rush","Galaxy Lights","Digital Energy",
 "Night Runner","Electric Sky","Future Bounce","Pixel Storm",
@@ -563,148 +490,135 @@ let currentTrack=0,musicPlaying=false,musicMuted=false;
 let musicTimer=null,musicStep=0,volumeValue=.35;
 
 function initAudio(){
- if(!audioContext){
-  const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
-  audioContext=new AC();
-  masterGain=audioContext.createGain();
-  masterGain.gain.value=musicMuted?0:volumeValue;
-  masterGain.connect(audioContext.destination);
- }
- if(audioContext.state==="suspended")audioContext.resume();
+if(!audioContext){
+const AC=window.AudioContext||window.webkitAudioContext;
+if(!AC)return;
+audioContext=new AC();
+masterGain=audioContext.createGain();
+masterGain.gain.value=musicMuted?0:volumeValue;
+masterGain.connect(audioContext.destination);
+}
+if(audioContext.state==="suspended")audioContext.resume();
 }
 
 function note(freq,duration,type,vol){
- if(!audioContext||!masterGain||!musicPlaying||musicMuted)return;
-
- const osc=audioContext.createOscillator();
- const gain=audioContext.createGain();
-
- osc.type=type;
- osc.frequency.value=freq;
- gain.gain.setValueAtTime(vol,audioContext.currentTime);
- gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
-
- osc.connect(gain);
- gain.connect(masterGain);
- osc.start();
- osc.stop(audioContext.currentTime+duration);
+if(!audioContext||!masterGain||!musicPlaying||musicMuted)return;
+const osc=audioContext.createOscillator();
+const gain=audioContext.createGain();
+osc.type=type;
+osc.frequency.value=freq;
+gain.gain.setValueAtTime(vol,audioContext.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audioContext.currentTime+duration);
+osc.connect(gain);
+gain.connect(masterGain);
+osc.start();
+osc.stop(audioContext.currentTime+duration);
 }
 
 function musicTick(){
- if(!musicPlaying||musicMuted)return;
-
- const song=currentTrack;
- const step=musicStep;
- const root=180+((song*17)%150);
- const variation=(song%7)+1;
- const pattern=[0,2,4,variation,5,3,1,variation+2];
- const index=pattern[step%pattern.length];
- const frequency=root*Math.pow(2,index/12);
-
- note(frequency,.25,"sawtooth",.035);
-
- if(step%2===0)note(frequency*2,.11,"square",.009);
- if(step%4===0)note(root/2,.4,"triangle",.045);
-
- musicStep++;
+if(!musicPlaying||musicMuted)return;
+const song=currentTrack;
+const step=musicStep;
+const root=180+((song*17)%150);
+const variation=(song%7)+1;
+const pattern=[0,2,4,variation,5,3,1,variation+2];
+const index=pattern[step%pattern.length];
+const frequency=root*Math.pow(2,index/12);
+note(frequency,.25,"sawtooth",.035);
+if(step%2===0)note(frequency*2,.11,"square",.009);
+if(step%4===0)note(root/2,.4,"triangle",.045);
+musicStep++;
 }
 
 function startMusic(){
- initAudio();
- if(!audioContext)return;
-
- musicPlaying=true;
- musicStep=0;
- if(musicTimer)clearInterval(musicTimer);
- musicTick();
- musicTimer=setInterval(musicTick,260);
- document.getElementById("musicPlayButton").textContent="⏸️";
+initAudio();
+if(!audioContext)return;
+musicPlaying=true;
+musicStep=0;
+if(musicTimer)clearInterval(musicTimer);
+musicTick();
+if(!musicMuted)musicTimer=setInterval(musicTick,260);
+document.getElementById("musicPlayButton").textContent="⏸️";
 }
 
 function stopMusic(){
- musicPlaying=false;
- if(musicTimer)clearInterval(musicTimer);
- musicTimer=null;
- document.getElementById("musicPlayButton").textContent="▶️";
+musicPlaying=false;
+if(musicTimer)clearInterval(musicTimer);
+musicTimer=null;
+document.getElementById("musicPlayButton").textContent="▶️";
 }
 
 function toggleMusicPlay(){
- if(musicPlaying)stopMusic();
- else startMusic();
+if(musicPlaying)stopMusic();
+else startMusic();
 }
 
 function toggleMute(){
- musicMuted=!musicMuted;
- document.getElementById("musicMute").textContent=musicMuted?"🔇":"🔊";
-
- if(masterGain){
-  masterGain.gain.setTargetAtTime(
-   musicMuted?0:volumeValue,audioContext.currentTime,.04
-  );
- }
-
- if(musicMuted){
-  if(musicTimer)clearInterval(musicTimer);
-  musicTimer=null;
- }else if(musicPlaying){
-  musicTick();
-  musicTimer=setInterval(musicTick,260);
- }
+musicMuted=!musicMuted;
+document.getElementById("musicMute").textContent=musicMuted?"🔇":"🔊";
+if(masterGain){
+masterGain.gain.setTargetAtTime(musicMuted?0:volumeValue,audioContext.currentTime,.04);
+}
+if(musicMuted){
+if(musicTimer)clearInterval(musicTimer);
+musicTimer=null;
+}else if(musicPlaying){
+musicTick();
+musicTimer=setInterval(musicTick,260);
+}
 }
 
 function changeVolume(value){
- volumeValue=Number(value)/100;
- if(masterGain&&!musicMuted){
-  masterGain.gain.setTargetAtTime(volumeValue,audioContext.currentTime,.04);
- }
+volumeValue=Number(value)/100;
+if(masterGain&&!musicMuted){
+masterGain.gain.setTargetAtTime(volumeValue,audioContext.currentTime,.04);
+}
 }
 
 function updateTrack(){
- document.getElementById("trackName").textContent=
-  String(currentTrack+1).padStart(2,"0")+" - "+trackNames[currentTrack];
- document.getElementById("trackSelect").value=currentTrack;
+document.getElementById("trackName").textContent=
+String(currentTrack+1).padStart(2,"0")+" - "+trackNames[currentTrack];
+document.getElementById("trackSelect").value=currentTrack;
 }
 
 function selectTrack(value){
- currentTrack=Number(value);
- updateTrack();
- if(musicPlaying&&!musicMuted)startMusic();
- else musicStep=0;
+currentTrack=Number(value);
+updateTrack();
+if(musicPlaying&&!musicMuted)startMusic();
+else musicStep=0;
 }
 
 function nextTrack(){
- currentTrack=(currentTrack+1)%trackNames.length;
- updateTrack();
- if(musicPlaying&&!musicMuted)startMusic();
+currentTrack=(currentTrack+1)%trackNames.length;
+updateTrack();
+if(musicPlaying&&!musicMuted)startMusic();
 }
 
 function previousTrack(){
- currentTrack=(currentTrack-1+trackNames.length)%trackNames.length;
- updateTrack();
- if(musicPlaying&&!musicMuted)startMusic();
+currentTrack=(currentTrack-1+trackNames.length)%trackNames.length;
+updateTrack();
+if(musicPlaying&&!musicMuted)startMusic();
 }
 
 function toggleMusicPanel(){
- const panel=document.getElementById("musicPanel");
- panel.style.display=panel.style.display==="block"?"none":"block";
+const panel=document.getElementById("musicPanel");
+panel.style.display=panel.style.display==="block"?"none":"block";
 }
 
 function loadTracks(){
- const select=document.getElementById("trackSelect");
- trackNames.forEach((name,index)=>{
-  const option=document.createElement("option");
-  option.value=index;
-  option.textContent=String(index+1).padStart(2,"0")+" - "+name;
-  select.appendChild(option);
- });
- updateTrack();
+const select=document.getElementById("trackSelect");
+trackNames.forEach((name,index)=>{
+const option=document.createElement("option");
+option.value=index;
+option.textContent=String(index+1).padStart(2,"0")+" - "+name;
+select.appendChild(option);
+});
+updateTrack();
 }
 
 // =====================================
 // 🎮 JUEGO
 // =====================================
-
 let playerLane=1,obstacleLane=0,coinLane=2,powerLane=0;
 let score=0,playing=false,paused=false,rescueActive=false;
 let gameInterval=null,rescueTimeout=null,countdownInterval=null;
@@ -712,6 +626,7 @@ let rescueDeadline=0,rescueRemaining=0;
 let powerType="",shield=false,magnet=false,doublePoints=false;
 let powerCount=0,tickCount=0;
 let mode="normal";
+let powerTimeout=null;
 
 const player=document.getElementById("player");
 const obstacle=document.getElementById("obstacle");
@@ -719,408 +634,392 @@ const coin=document.getElementById("coin");
 const power=document.getElementById("power");
 
 function position(element,lane){
- element.style.left=(lane*33.333)+"%";
+element.style.left=(lane*33.333)+"%";
 }
 
 function updatePositions(){
- position(player,playerLane);
- position(obstacle,obstacleLane);
- position(coin,coinLane);
- position(power,powerLane);
+position(player,playerLane);
+position(obstacle,obstacleLane);
+position(coin,coinLane);
+position(power,powerLane);
 }
 
-function randomLane(){
- return Math.floor(Math.random()*3);
-}
+function randomLane(){return Math.floor(Math.random()*3)}
 
 function updateScore(){
- document.getElementById("score").textContent="Puntuación: "+score;
+document.getElementById("score").textContent="Puntuación: "+score;
 }
 
 function addCoins(amount){
- if(adminMode){
-  data.coins=999999999;
- }else{
-  data.coins+=amount;
-  data.totalCoins+=amount;
-  data.missions.coins+=amount;
- }
+if(adminMode){
+data.coins=999999999;
+}else{
+data.coins+=amount;
+data.totalCoins+=amount;
+data.missions.coins+=amount;
+}
+saveData();
+}
 
- saveData();
+// Recoge la moneda si estás en su carril o si el imán está activo.
+function collectCoin(){
+const gain=doublePoints?2:1;
+addCoins(gain);
+score+=doublePoints?10:5;
+document.getElementById("message").textContent=
+magnet&&playerLane!==coinLane?"🧲 ¡EL IMÁN ATRajo UNA MONEDA!":"🪙 ¡MONEDA RECOGIDA!";
+coinLane=randomLane();
+if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
 }
 
 function startGame(){
- clearInterval(gameInterval);
- clearTimeout(rescueTimeout);
- clearInterval(countdownInterval);
+clearInterval(gameInterval);
+clearTimeout(rescueTimeout);
+clearInterval(countdownInterval);
+clearTimeout(powerTimeout);
 
- initAudio();
- if(!musicPlaying&&!musicMuted)startMusic();
+initAudio();
+if(!musicPlaying&&!musicMuted)startMusic();
 
- mode=document.getElementById("modeSelect").value;
- playing=true;
- paused=false;
- rescueActive=false;
- shield=false;
- magnet=false;
- doublePoints=false;
- score=0;
- tickCount=0;
- powerCount=0;
+mode=document.getElementById("modeSelect").value;
+playing=true;
+paused=false;
+rescueActive=false;
+shield=adminMode;
+magnet=adminMode;
+doublePoints=adminMode;
+score=0;
+tickCount=0;
+powerCount=0;
+playerLane=1;
+obstacleLane=randomLane();
+coinLane=randomLane();
+power.classList.add("hidden");
 
- playerLane=1;
- obstacleLane=randomLane();
- coinLane=randomLane();
- power.classList.add("hidden");
+document.getElementById("menu").classList.add("hidden");
+document.getElementById("gameOver").style.display="none";
+document.getElementById("game").classList.remove("hidden");
+document.getElementById("gameInfo").classList.remove("hidden");
+document.getElementById("gameControls").classList.remove("hidden");
+document.getElementById("message").textContent=adminMode?"👑 ADMIN: TODOS LOS PODERES ACTIVOS":"";
+document.getElementById("pauseOverlay").style.display="none";
 
- document.getElementById("menu").classList.add("hidden");
- document.getElementById("gameOver").style.display="none";
- document.getElementById("game").classList.remove("hidden");
- document.getElementById("gameInfo").classList.remove("hidden");
- document.getElementById("gameControls").classList.remove("hidden");
- document.getElementById("message").textContent="";
- document.getElementById("pauseOverlay").style.display="none";
+changeWorld(data.world);
+updatePlayer();
+updatePositions();
+updateScore();
+updateDisplays();
 
- changeWorld(data.world);
- updatePlayer();
- updatePositions();
- updateScore();
- updateDisplays();
-
- gameInterval=setInterval(gameTick,700);
+gameInterval=setInterval(gameTick,700);
 }
 
 function move(direction){
- if(!playing||paused)return;
-
- playerLane=Math.max(0,Math.min(2,playerLane+direction));
- updatePositions();
-
- if(rescueActive&&playerLane!==obstacleLane)rescuePlayer();
+if(!playing||paused)return;
+playerLane=Math.max(0,Math.min(2,playerLane+direction));
+updatePositions();
+if(rescueActive&&playerLane!==obstacleLane)rescuePlayer();
 }
 
 function gameTick(){
- if(!playing||paused||rescueActive)return;
+if(!playing||paused||rescueActive)return;
 
- tickCount++;
- const points=doublePoints?2:1;
- score+=points;
- updateScore();
+// El administrador conserva sus tres poderes durante toda la partida.
+if(adminMode){
+shield=true;
+magnet=true;
+doublePoints=true;
+}
 
- if(playerLane===coinLane){
-  const gain=doublePoints?2:1;
-  addCoins(gain);
-  score+=doublePoints?10:5;
-  document.getElementById("message").textContent="🪙 ¡MONEDA RECOGIDA!";
-  coinLane=randomLane();
- }
+tickCount++;
+score+=doublePoints?2:1;
+updateScore();
 
- if(!power.classList.contains("hidden")&&playerLane===powerLane){
-  collectPower();
- }
+// El imán permite recoger monedas desde cualquier carril.
+if(playerLane===coinLane||magnet){
+collectCoin();
+}
 
- obstacleLane=randomLane();
- coinLane=randomLane();
+// Recoger poderes del escenario.
+if(!power.classList.contains("hidden")&&playerLane===powerLane){
+collectPower();
+}
 
- if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
+obstacleLane=randomLane();
+coinLane=randomLane();
+if(coinLane===obstacleLane)coinLane=(coinLane+1)%3;
 
- if(tickCount%8===0&&power.classList.contains("hidden")){
-  powerLane=randomLane();
-  const powers=[
-   ["🛡️","shield"],
-   ["🧲","magnet"],
-   ["⚡","double"]
-  ];
-  const chosen=powers[Math.floor(Math.random()*powers.length)];
-  power.textContent=chosen[0];
-  powerType=chosen[1];
-  power.classList.remove("hidden");
- }else if(tickCount%8!==0){
-  power.classList.add("hidden");
- }
+if(tickCount%8===0&&power.classList.contains("hidden")){
+powerLane=randomLane();
+const powers=[
+["🛡️","shield"],
+["🧲","magnet"],
+["⚡","double"]
+];
+const chosen=powers[Math.floor(Math.random()*powers.length)];
+power.textContent=chosen[0];
+powerType=chosen[1];
+power.classList.remove("hidden");
+}else if(tickCount%8!==0){
+power.classList.add("hidden");
+}
 
- updatePositions();
- updateScore();
+updatePositions();
+updateScore();
 
- if(mode==="infinite"&&tickCount%15===0){
-  clearInterval(gameInterval);
-  gameInterval=setInterval(gameTick,Math.max(250,700-tickCount*3));
- }
+if(mode==="infinite"&&tickCount%15===0){
+clearInterval(gameInterval);
+gameInterval=setInterval(gameTick,Math.max(250,700-tickCount*3));
+}
 
- if(playerLane===obstacleLane)startRescue();
+if(playerLane===obstacleLane)startRescue();
 }
 
 function collectPower(){
- power.classList.add("hidden");
- powerCount++;
- data.missions.powers++;
- saveData();
+power.classList.add("hidden");
+powerCount++;
+data.missions.powers++;
+saveData();
 
- if(adminMode){
-  shield=true;
-  magnet=true;
-  doublePoints=true;
-  document.getElementById("message").textContent="👑 ¡PODERES DE ADMIN!";
-  checkAchievements();
-  return;
- }
+if(adminMode){
+shield=true;
+magnet=true;
+doublePoints=true;
+document.getElementById("message").textContent="👑 ¡TODOS LOS PODERES ACTIVOS!";
+checkAchievements();
+return;
+}
 
- if(powerType==="shield"){
-  shield=true;
-  document.getElementById("message").textContent="🛡️ ¡ESCUDO ACTIVADO!";
- }else if(powerType==="magnet"){
-  magnet=true;
-  document.getElementById("message").textContent="🧲 ¡IMÁN ACTIVADO!";
- }else{
-  doublePoints=true;
-  document.getElementById("message").textContent="⚡ ¡DOBLE PUNTUACIÓN!";
- }
+if(powerTimeout)clearTimeout(powerTimeout);
 
- setTimeout(()=>{
-  shield=false;
-  magnet=false;
-  doublePoints=false;
- },7000);
+if(powerType==="shield"){
+shield=true;
+document.getElementById("message").textContent="🛡️ ¡ESCUDO ACTIVADO!";
+}else if(powerType==="magnet"){
+magnet=true;
+document.getElementById("message").textContent="🧲 ¡IMÁN ACTIVADO!";
+}else{
+doublePoints=true;
+document.getElementById("message").textContent="⚡ ¡DOBLE PUNTUACIÓN!";
+}
 
- checkAchievements();
+powerTimeout=setTimeout(()=>{
+shield=false;
+magnet=false;
+doublePoints=false;
+powerTimeout=null;
+},7000);
+
+checkAchievements();
 }
 
 // =====================================
 // ⚠️ CHOQUE Y ESCUDO
 // =====================================
-
 function startRescue(){
- if(shield){
-  shield=false;
-  obstacleLane=(obstacleLane+1)%3;
-  updatePositions();
-  document.getElementById("message").textContent="🛡️ ¡EL ESCUDO TE SALVÓ!";
-  return;
- }
+if(shield){
+if(!adminMode)shield=false;
+obstacleLane=(obstacleLane+1)%3;
+updatePositions();
+document.getElementById("message").textContent="🛡️ ¡EL ESCUDO TE SALVÓ!";
+return;
+}
 
- rescueActive=true;
- clearInterval(gameInterval);
- gameInterval=null;
- rescueRemaining=2000;
- scheduleRescue(rescueRemaining);
+rescueActive=true;
+clearInterval(gameInterval);
+gameInterval=null;
+rescueRemaining=2000;
+scheduleRescue(rescueRemaining);
 }
 
 function scheduleRescue(ms){
- rescueRemaining=ms;
- rescueDeadline=Date.now()+ms;
- updateRescueMessage();
-
- clearTimeout(rescueTimeout);
- clearInterval(countdownInterval);
-
- rescueTimeout=setTimeout(()=>{
-  if(rescueActive&&!paused)finishGame();
- },ms);
-
- countdownInterval=setInterval(updateRescueMessage,200);
+rescueRemaining=ms;
+rescueDeadline=Date.now()+ms;
+updateRescueMessage();
+clearTimeout(rescueTimeout);
+clearInterval(countdownInterval);
+rescueTimeout=setTimeout(()=>{
+if(rescueActive&&!paused)finishGame();
+},ms);
+countdownInterval=setInterval(updateRescueMessage,200);
 }
 
 function updateRescueMessage(){
- if(!rescueActive||paused)return;
- const seconds=Math.max(0,Math.ceil((rescueDeadline-Date.now())/1000));
- document.getElementById("message").textContent="⚠️ ¡ESQUIVA! "+seconds;
+if(!rescueActive||paused)return;
+const seconds=Math.max(0,Math.ceil((rescueDeadline-Date.now())/1000));
+document.getElementById("message").textContent="⚠️ ¡ESQUIVA! "+seconds;
 }
 
 function rescuePlayer(){
- rescueActive=false;
- clearTimeout(rescueTimeout);
- clearInterval(countdownInterval);
- rescueTimeout=null;
- countdownInterval=null;
- document.getElementById("message").textContent="✨ ¡TE SALVASTE!";
- if(!paused&&playing)gameInterval=setInterval(gameTick,700);
+rescueActive=false;
+clearTimeout(rescueTimeout);
+clearInterval(countdownInterval);
+rescueTimeout=null;
+countdownInterval=null;
+document.getElementById("message").textContent="✨ ¡TE SALVASTE!";
+if(!paused&&playing)gameInterval=setInterval(gameTick,700);
 }
 
 // =====================================
 // ⏸️ PAUSA
 // =====================================
-
 function pauseGame(){
- if(!playing)return;
-
- if(!paused){
-  paused=true;
-  clearInterval(gameInterval);
-  gameInterval=null;
-
-  if(rescueActive){
-   rescueRemaining=Math.max(0,rescueDeadline-Date.now());
-   clearTimeout(rescueTimeout);
-   clearInterval(countdownInterval);
-  }
-
-  document.getElementById("pauseOverlay").style.display="flex";
-  document.getElementById("pauseButton").textContent="▶ CONTINUAR";
- }else{
-  paused=false;
-  document.getElementById("pauseOverlay").style.display="none";
-  document.getElementById("pauseButton").textContent="⏸️ PAUSAR";
-
-  if(rescueActive)scheduleRescue(rescueRemaining);
-  else gameInterval=setInterval(gameTick,700);
- }
+if(!playing)return;
+if(!paused){
+paused=true;
+clearInterval(gameInterval);
+gameInterval=null;
+if(rescueActive){
+rescueRemaining=Math.max(0,rescueDeadline-Date.now());
+clearTimeout(rescueTimeout);
+clearInterval(countdownInterval);
+}
+document.getElementById("pauseOverlay").style.display="flex";
+document.getElementById("pauseButton").textContent="▶ CONTINUAR";
+}else{
+paused=false;
+document.getElementById("pauseOverlay").style.display="none";
+document.getElementById("pauseButton").textContent="⏸️ PAUSAR";
+if(rescueActive)scheduleRescue(rescueRemaining);
+else gameInterval=setInterval(gameTick,700);
+}
 }
 
 // =====================================
 // 💥 FIN DE PARTIDA
 // =====================================
-
 function finishGame(){
- playing=false;
- paused=false;
- rescueActive=false;
+playing=false;
+paused=false;
+rescueActive=false;
+clearInterval(gameInterval);
+clearTimeout(rescueTimeout);
+clearInterval(countdownInterval);
+clearTimeout(powerTimeout);
 
- clearInterval(gameInterval);
- clearTimeout(rescueTimeout);
- clearInterval(countdownInterval);
+data.games++;
+data.totalScore+=score;
+data.xp+=score;
+data.best=Math.max(data.best,score);
+data.missions.games++;
+data.missions.score=Math.max(data.missions.score,score);
 
- data.games++;
- data.totalScore+=score;
- data.xp+=score;
- data.best=Math.max(data.best,score);
- data.missions.games++;
- data.missions.score=Math.max(data.missions.score,score);
+saveData();
+checkAchievements();
 
- saveData();
- checkAchievements();
+document.getElementById("message").textContent="";
+document.getElementById("finalScore").textContent="Tu puntuación: "+score;
+document.getElementById("gameOver").style.display="block";
+document.getElementById("pauseOverlay").style.display="none";
+document.getElementById("gameControls").classList.add("hidden");
 
- document.getElementById("message").textContent="";
- document.getElementById("finalScore").textContent="Tu puntuación: "+score;
- document.getElementById("gameOver").style.display="block";
- document.getElementById("pauseOverlay").style.display="none";
- document.getElementById("gameControls").classList.add("hidden");
-
- showRecords();
- renderMissions();
- renderAchievements();
- renderStats();
+showRecords();
+renderMissions();
+renderAchievements();
+renderStats();
 }
 
 function returnToMenu(){
- document.getElementById("gameOver").style.display="none";
- document.getElementById("game").classList.add("hidden");
- document.getElementById("gameInfo").classList.add("hidden");
- document.getElementById("menu").classList.remove("hidden");
- document.getElementById("message").textContent="";
- document.getElementById("gameControls").classList.add("hidden");
+document.getElementById("gameOver").style.display="none";
+document.getElementById("game").classList.add("hidden");
+document.getElementById("gameInfo").classList.add("hidden");
+document.getElementById("menu").classList.remove("hidden");
+document.getElementById("message").textContent="";
+document.getElementById("gameControls").classList.add("hidden");
 }
 
 // =====================================
 // 🏆 RÉCORDS
 // =====================================
-
 function getRecords(){
- let records=[];
-
- try{
-  records=JSON.parse(localStorage.getItem(RECORD_KEY))||[];
- }catch(e){records=[]}
-
- records=records.filter(r=>
-  r&&typeof r.name==="string"&&Number.isFinite(Number(r.score))&&
-  r.name.toLowerCase()!=="emilio nuñez"
- );
-
- records.push({name:"Emilio Nuñez",score:50000000});
- records.sort((a,b)=>b.score-a.score);
- return records.slice(0,5);
+let records=[];
+try{
+records=JSON.parse(localStorage.getItem(RECORD_KEY))||[];
+}catch(e){records=[]}
+records=records.filter(r=>
+r&&typeof r.name==="string"&&Number.isFinite(Number(r.score))&&
+r.name.toLowerCase()!=="emilio nuñez"
+);
+records.push({name:"Emilio Nuñez",score:50000000});
+records.sort((a,b)=>b.score-a.score);
+return records.slice(0,5);
 }
 
 function showRecords(){
- const list=document.getElementById("recordList");
- list.innerHTML="";
-
- getRecords().forEach((record,index)=>{
-  const row=document.createElement("div");
-  row.className="record";
-
-  const name=document.createElement("span");
-  name.textContent=(index+1)+". "+record.name;
-
-  const points=document.createElement("span");
-  points.textContent=Number(record.score).toLocaleString("es-DO");
-
-  row.append(name,points);
-  list.appendChild(row);
- });
+const list=document.getElementById("recordList");
+list.innerHTML="";
+getRecords().forEach((record,index)=>{
+const row=document.createElement("div");
+row.className="record";
+const name=document.createElement("span");
+name.textContent=(index+1)+". "+record.name;
+const points=document.createElement("span");
+points.textContent=Number(record.score).toLocaleString("es-DO");
+row.append(name,points);
+list.appendChild(row);
+});
 }
 
 function saveRecord(){
- let name=document.getElementById("nameInput").value.trim()||"Jugador";
-
- if(name.toLowerCase()==="emilio nuñez"){
-  alert("Ese puesto está reservado 😎");
-  return;
- }
-
- const records=getRecords();
- records.push({name:name.substring(0,15),score:Math.min(score,49999999)});
- records.sort((a,b)=>b.score-a.score);
-
- localStorage.setItem(RECORD_KEY,JSON.stringify(records.slice(0,5)));
- document.getElementById("nameInput").value="";
- returnToMenu();
- showRecords();
+let name=document.getElementById("nameInput").value.trim()||"Jugador";
+if(name.toLowerCase()==="emilio nuñez"){
+alert("Ese puesto está reservado 😎");
+return;
+}
+const records=getRecords();
+records.push({name:name.substring(0,15),score:Math.min(score,49999999)});
+records.sort((a,b)=>b.score-a.score);
+localStorage.setItem(RECORD_KEY,JSON.stringify(records.slice(0,5)));
+document.getElementById("nameInput").value="";
+returnToMenu();
+showRecords();
 }
 
 // =====================================
 // 🖥️ PANELES
 // =====================================
-
 const panels=["shopPanel","missionsPanel","statsPanel","achievementsPanel"];
 
 function openPanel(id){
- closePanels();
- document.getElementById(id).classList.remove("hidden");
-
- if(id==="shopPanel")renderShop();
- if(id==="missionsPanel")renderMissions();
- if(id==="statsPanel")renderStats();
- if(id==="achievementsPanel")renderAchievements();
+closePanels();
+document.getElementById(id).classList.remove("hidden");
+if(id==="shopPanel")renderShop();
+if(id==="missionsPanel")renderMissions();
+if(id==="statsPanel")renderStats();
+if(id==="achievementsPanel")renderAchievements();
 }
 
 function closePanels(){
- panels.forEach(id=>document.getElementById(id).classList.add("hidden"));
+panels.forEach(id=>document.getElementById(id).classList.add("hidden"));
 }
 
 // =====================================
 // ⌨️ TECLADO
 // =====================================
-
 document.addEventListener("keydown",event=>{
- if(event.code==="Space"){
-  event.preventDefault();
-  if(!playing&&!document.getElementById("menu").classList.contains("hidden")){
-   startGame();
-  }
-  return;
- }
-
- if(event.key.toLowerCase()==="p"){
-  pauseGame();
-  return;
- }
-
- if(event.key==="ArrowLeft"){
-  event.preventDefault();
-  move(-1);
- }
-
- if(event.key==="ArrowRight"){
-  event.preventDefault();
-  move(1);
- }
+if(event.code==="Space"){
+event.preventDefault();
+if(!playing&&!document.getElementById("menu").classList.contains("hidden")){
+startGame();
+}
+return;
+}
+if(event.key.toLowerCase()==="p"){
+pauseGame();
+return;
+}
+if(event.key==="ArrowLeft"){
+event.preventDefault();
+move(-1);
+}
+if(event.key==="ArrowRight"){
+event.preventDefault();
+move(1);
+}
 });
 
 // =====================================
 // 🌌 INICIALIZACIÓN
 // =====================================
-
 loadTracks();
 updateDisplays();
 updatePlayer();
@@ -1129,7 +1028,6 @@ showRecords();
 renderMissions();
 renderAchievements();
 renderStats();
-
 </script>
 </body>
 </html>
