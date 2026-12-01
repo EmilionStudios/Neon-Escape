@@ -7,9 +7,7 @@
 <title>NEON ESCAPE | EmilionStudios</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -21,9 +19,7 @@ body {
     overflow-x: hidden;
 }
 
-header {
-    padding: 25px 10px 10px;
-}
+header { padding: 25px 10px 10px; }
 
 h1 {
     color: #00f7ff;
@@ -84,10 +80,7 @@ h1 {
     transition: left 0.12s;
 }
 
-.player {
-    bottom: 25px;
-    z-index: 3;
-}
+.player { bottom: 25px; z-index: 3; }
 
 .obstacle {
     top: 80px;
@@ -105,9 +98,7 @@ h1 {
     margin: 12px;
 }
 
-button {
-    font-family: inherit;
-}
+button { font-family: inherit; }
 
 .controls button, .main-button {
     background: #171737;
@@ -121,9 +112,7 @@ button {
     box-shadow: 0 0 10px #00eaff44;
 }
 
-button:hover {
-    background: #26336b;
-}
+button:hover { background: #26336b; }
 
 .main-button {
     background: #006b83;
@@ -168,9 +157,7 @@ button:hover {
     background: #111127;
 }
 
-.records h2 {
-    color: #c4aaff;
-}
+.records h2 { color: #c4aaff; }
 
 .record {
     display: flex;
@@ -186,9 +173,7 @@ footer {
 }
 
 @media (max-width: 360px) {
-    #game, .records {
-        width: 290px;
-    }
+    #game, .records { width: 290px; }
 }
 </style>
 </head>
@@ -302,6 +287,7 @@ function musicTick() {
 
     if (musicMode === "menu") {
         playNote(calmNotes[musicStep % calmNotes.length], 1.2, "sine", 0.025);
+
         if (musicStep % 4 === 0) {
             playNote(130.81, 1.5, "triangle", 0.018);
         }
@@ -320,9 +306,7 @@ function setMusicMode(mode) {
     musicMode = mode;
     musicStep = 0;
 
-    if (musicTimer) {
-        clearInterval(musicTimer);
-    }
+    if (musicTimer) clearInterval(musicTimer);
 
     if (musicEnabled) {
         musicTick();
@@ -616,6 +600,21 @@ function saveRecord() {
 // ============================
 
 document.addEventListener("keydown", event => {
+
+    // ESPACIO = START
+    if (event.code === "Space") {
+        event.preventDefault();
+
+        const menu = document.getElementById("menu");
+
+        if (!playing && menu.style.display !== "none") {
+            startGame();
+        }
+
+        return;
+    }
+
+    // MOVIMIENTO DEL COHETE
     if (event.key === "ArrowLeft") {
         event.preventDefault();
         move(-1);
