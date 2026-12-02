@@ -30,45 +30,220 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #volume{width:90%;accent-color:#00eaff}
 #menu{max-width:370px;margin:12px auto;padding:12px}
 #menu p{line-height:1.5}
-#game{width:310px;height:440px;margin:15px auto;position:relative;overflow:hidden;border:2px solid #00eaff;border-radius:15px;background:linear-gradient(#090d28,#11113b);box-shadow:0 0 25px #00eaff66}
-.lane{position:absolute;top:0;height:100%;width:1px;background:#ffffff35}
+
+/* ESCENARIO Y FONDO PARALLAX */
+#game{
+width:310px;height:440px;margin:15px auto;position:relative;
+overflow:hidden;border:2px solid #00eaff;border-radius:15px;
+background:#080d25;box-shadow:0 0 25px #00eaff66;
+isolation:isolate;
+}
+#sceneBackground{
+position:absolute;inset:0;overflow:hidden;z-index:0;
+pointer-events:none;
+}
+.scene-sky{
+position:absolute;inset:0;
+background:linear-gradient(#05091e,#111c43 75%,#19234a);
+}
+.scene-stars{
+position:absolute;inset:-30px;
+background-image:
+radial-gradient(2px 2px at 20px 30px,#fff 95%,transparent),
+radial-gradient(2px 2px at 90px 80px,#8dfaff 95%,transparent),
+radial-gradient(1px 1px at 150px 40px,#fff 95%,transparent),
+radial-gradient(2px 2px at 240px 120px,#fff 95%,transparent),
+radial-gradient(1px 1px at 280px 30px,#8dfaff 95%,transparent),
+radial-gradient(2px 2px at 190px 180px,#fff 95%,transparent);
+background-size:310px 210px;
+animation:starsMove 18s linear infinite;
+}
+.scene-far{
+position:absolute;left:-20%;width:140%;height:45%;bottom:20%;
+opacity:.7;
+animation:parallaxFar 17s ease-in-out infinite alternate;
+}
+.scene-mid{
+position:absolute;left:-30%;width:160%;height:45%;bottom:5%;
+animation:parallaxMid 11s ease-in-out infinite alternate;
+}
+.scene-near{
+position:absolute;left:-40%;width:180%;height:30%;bottom:-5%;
+animation:parallaxNear 7s ease-in-out infinite alternate;
+}
+.scene-glow{
+position:absolute;inset:0;opacity:.45;
+background:radial-gradient(ellipse at 50% 75%,#00eaff33,transparent 65%);
+animation:glowPulse 4s ease-in-out infinite alternate;
+}
+
+/* CIUDAD FUTURISTA */
+#game[data-world="city"] .scene-sky{
+background:linear-gradient(#09051e,#251044 55%,#090d26);
+}
+#game[data-world="city"] .scene-stars{opacity:.55}
+#game[data-world="city"] .scene-far{
+height:50%;bottom:16%;
+background:
+linear-gradient(to top,#14122f 0 48%,transparent 49%),
+repeating-linear-gradient(90deg,transparent 0 13px,#302052 13px 28px,transparent 28px 39px);
+clip-path:polygon(0 35%,8% 35%,8% 5%,17% 5%,17% 45%,25% 45%,25% 18%,34% 18%,34% 0,43% 0,43% 38%,53% 38%,53% 12%,62% 12%,62% 40%,70% 40%,70% 8%,79% 8%,79% 35%,88% 35%,88% 15%,100% 15%,100% 100%,0 100%);
+}
+#game[data-world="city"] .scene-mid{
+height:45%;bottom:8%;
+background:
+repeating-linear-gradient(90deg,transparent 0 8px,#4c2770 8px 20px,transparent 20px 29px),
+linear-gradient(to top,#0c0b26 0 55%,transparent 56%);
+clip-path:polygon(0 25%,12% 25%,12% 0,22% 0,22% 40%,34% 40%,34% 15%,46% 15%,46% 35%,60% 35%,60% 5%,70% 5%,70% 30%,83% 30%,83% 12%,100% 12%,100% 100%,0 100%);
+}
+#game[data-world="city"] .scene-near{
+height:20%;bottom:-3%;
+background:repeating-linear-gradient(90deg,#08091d 0 24px,#17113a 24px 45px,#090a22 45px 65px);
+border-top:2px solid #a32cff;
+box-shadow:0 -8px 25px #a32cff55;
+}
+#game[data-world="city"] .scene-glow{
+background:radial-gradient(ellipse at 50% 65%,#a000ff55,transparent 70%);
+}
+
+/* VOLCÁN */
+#game[data-world="lava"] .scene-sky{
+background:linear-gradient(#21070c,#671a0d 48%,#180a12);
+}
+#game[data-world="lava"] .scene-stars{opacity:.25}
+#game[data-world="lava"] .scene-far{
+height:48%;bottom:18%;
+background:linear-gradient(145deg,transparent 0 35%,#291019 36% 100%);
+clip-path:polygon(0 100%,0 65%,15% 35%,25% 55%,43% 8%,55% 47%,68% 25%,83% 60%,100% 35%,100% 100%);
+}
+#game[data-world="lava"] .scene-mid{
+height:55%;bottom:4%;
+background:linear-gradient(160deg,#48150e,#1b0b12 75%);
+clip-path:polygon(0 100%,0 60%,13% 50%,24% 68%,43% 0,55% 52%,68% 37%,80% 65%,100% 42%,100% 100%);
+}
+#game[data-world="lava"] .scene-mid::after{
+content:"";position:absolute;left:42%;top:13%;
+width:16%;height:65%;
+background:linear-gradient(180deg,#ffdb4a,#ff5a00 35%,#a91a08 75%,transparent);
+clip-path:polygon(40% 0,65% 0,55% 40%,100% 100%,0 100%,42% 40%);
+filter:drop-shadow(0 0 9px #ff4a00);
+}
+#game[data-world="lava"] .scene-near{
+height:18%;bottom:-3%;
+background:repeating-linear-gradient(165deg,#190b10 0 10px,#4a150b 11px 14px,#170b10 15px 28px);
+border-top:2px solid #ff5b16;
+box-shadow:0 -5px 20px #ff370055;
+}
+#game[data-world="lava"] .scene-glow{
+background:radial-gradient(ellipse at 50% 80%,#ff410066,transparent 70%);
+}
+
+/* ESPACIO */
+#game[data-world="space"] .scene-sky{
+background:linear-gradient(#030615,#0b1240 60%,#17103a);
+}
+#game[data-world="space"] .scene-far{
+height:60%;bottom:16%;
+background:
+radial-gradient(circle at 70% 30%,#b45cff 0 16px,transparent 17px),
+radial-gradient(circle at 70% 30%,#a45aff33 0 32px,transparent 34px),
+radial-gradient(ellipse at 25% 55%,#254cff55,transparent 45%),
+radial-gradient(ellipse at 75% 65%,#bd2fff44,transparent 40%);
+}
+#game[data-world="space"] .scene-mid{
+height:35%;bottom:0;
+background:linear-gradient(160deg,transparent 10%,#15205a55 50%,#07091e 100%);
+}
+#game[data-world="space"] .scene-near{
+height:15%;bottom:-4%;
+background:linear-gradient(180deg,#18204b55,#050716);
+border-top:1px solid #6374ff77;
+}
+
+/* PLANETA HELADO */
+#game[data-world="ice"] .scene-sky{
+background:linear-gradient(#061b38,#12517b 60%,#c1f4ff);
+}
+#game[data-world="ice"] .scene-stars{opacity:.35}
+#game[data-world="ice"] .scene-far{
+height:45%;bottom:20%;
+background:linear-gradient(145deg,#397a9c,#b3efff);
+clip-path:polygon(0 100%,0 65%,16% 35%,27% 62%,43% 0,55% 55%,70% 20%,84% 62%,100% 35%,100% 100%);
+}
+#game[data-world="ice"] .scene-mid{
+height:45%;bottom:6%;
+background:linear-gradient(160deg,#c7f6ff,#397aaf 85%);
+clip-path:polygon(0 100%,0 60%,17% 25%,30% 65%,48% 5%,62% 65%,78% 25%,100% 70%,100% 100%);
+}
+#game[data-world="ice"] .scene-near{
+height:18%;bottom:-3%;
+background:linear-gradient(#c7f6ff,#36799f);
+border-top:2px solid #e5ffff;
+box-shadow:0 -7px 20px #aaf4ff66;
+}
+#game[data-world="ice"] .scene-glow{
+background:radial-gradient(ellipse at 50% 75%,#d5ffff77,transparent 70%);
+}
+
+/* ANIMACIONES PARALLAX */
+@keyframes starsMove{
+from{transform:translateY(-10px)}
+to{transform:translateY(35px)}
+}
+@keyframes parallaxFar{
+from{transform:translateX(-2%)}
+to{transform:translateX(2%)}
+}
+@keyframes parallaxMid{
+from{transform:translateX(2%) translateY(0)}
+to{transform:translateX(-2%) translateY(-5px)}
+}
+@keyframes parallaxNear{
+from{transform:translateX(-3%)}
+to{transform:translateX(3%)}
+}
+@keyframes glowPulse{
+from{opacity:.2}
+to{opacity:.65}
+}
+
+/* NIEVE Y CENIZAS */
+.scene-particles{
+position:absolute;inset:-20px;pointer-events:none;
+background-image:
+radial-gradient(2px 2px at 20px 20px,#ffffffaa 95%,transparent),
+radial-gradient(2px 2px at 80px 90px,#ffffff99 95%,transparent),
+radial-gradient(3px 3px at 180px 40px,#ffffff88 95%,transparent),
+radial-gradient(2px 2px at 260px 150px,#ffffffaa 95%,transparent);
+background-size:280px 190px;
+animation:particleFall 5s linear infinite;
+opacity:.5;
+}
+#game[data-world="lava"] .scene-particles{
+background-image:
+radial-gradient(2px 2px at 20px 20px,#ffb52b 95%,transparent),
+radial-gradient(3px 3px at 80px 90px,#ff4b16 95%,transparent),
+radial-gradient(2px 2px at 180px 40px,#ffdf58 95%,transparent);
+}
+#game[data-world="city"] .scene-particles{opacity:.15}
+#game[data-world="space"] .scene-particles{opacity:.08}
+@keyframes particleFall{
+from{transform:translateY(-20px)}
+to{transform:translateY(35px)}
+}
+
+/* CARRILES Y ELEMENTOS DEL JUEGO */
+.lane{position:absolute;top:0;height:100%;width:1px;background:#ffffff55;z-index:2;box-shadow:0 0 5px #ffffff33}
 #lane1{left:20%}
 #lane2{left:40%}
 #lane3{left:60%}
 #lane4{left:80%}
-.player,.obstacle,.power{position:absolute;width:20%;text-align:center;font-size:30px;transition:left .12s}
-.player{bottom:25px;z-index:3;filter:drop-shadow(0 0 8px #00eaff)}
+.player,.obstacle,.power{position:absolute;width:20%;text-align:center;font-size:30px;transition:left .12s;z-index:4}
+.player{bottom:25px;filter:drop-shadow(0 0 8px #00eaff)}
 .obstacle{top:80px;filter:drop-shadow(0 0 8px #ff315b)}
-.coin{
-position:absolute;
-top:220px;
-width:20%;
-text-align:center;
-filter:drop-shadow(0 0 10px gold);
-z-index:2;
-}
-.coin::before{
-content:"";
-display:block;
-width:29px;
-height:29px;
-margin:auto;
-border-radius:50%;
-background:radial-gradient(circle at 35% 30%,#fff6a5,#ffd700 45%,#d88900 80%);
-border:3px solid #fff0a0;
-box-shadow:0 0 8px #ffd700,0 0 18px #ffae00;
-}
-.coin::after{
-content:"N";
-position:absolute;
-top:3px;
-left:50%;
-transform:translateX(-50%);
-font-size:19px;
-font-weight:900;
-color:#9b5900;
-text-shadow:0 1px 1px #fff4a0;
-}
+.coin{position:absolute;top:220px;width:20%;text-align:center;filter:drop-shadow(0 0 10px gold);z-index:3}
+.coin::before{content:"";display:block;width:29px;height:29px;margin:auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6a5,#ffd700 45%,#d88900 80%);border:3px solid #fff0a0;box-shadow:0 0 8px #ffd700,0 0 18px #ffae00}
+.coin::after{content:"N";position:absolute;top:3px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:900;color:#9b5900;text-shadow:0 1px 1px #fff4a0}
 .power{top:300px;filter:drop-shadow(0 0 8px #bd7bff)}
 #score{font-size:21px;color:#00f7ff;margin:8px}
 #message{min-height:27px;color:#ffe66d;font-weight:bold}
@@ -94,6 +269,9 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 .powerCard p{margin:7px 0;color:#ccc}
 .powerStatus{display:block;margin-top:8px;font-weight:bold}
 @media(max-width:360px){#game{width:290px}.panel{width:94%}}
+@media(prefers-reduced-motion:reduce){
+.scene-far,.scene-mid,.scene-near,.scene-stars,.scene-particles,.scene-glow{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -155,7 +333,16 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 <div id="levelDisplay">Nivel: 1</div>
 </div>
 
-<div id="game" class="hidden">
+<div id="game" class="hidden" data-world="space">
+<div id="sceneBackground">
+<div class="scene-sky"></div>
+<div class="scene-stars"></div>
+<div class="scene-far"></div>
+<div class="scene-mid"></div>
+<div class="scene-near"></div>
+<div class="scene-glow"></div>
+<div class="scene-particles"></div>
+</div>
 <div class="lane" id="lane1"></div>
 <div class="lane" id="lane2"></div>
 <div class="lane" id="lane3"></div>
@@ -219,35 +406,30 @@ footer{color:#7777a9;padding:25px;font-size:12px}
 <div id="powersPanel" class="panel hidden">
 <h2>⚡ CENTRO DE PODERES</h2>
 <p>¡Descubre las habilidades especiales de NEON ESCAPE!</p>
-
 <div class="powerCard">
 <div class="powerIcon">🛡️</div>
 <strong>ESCUDO</strong>
 <p>Te protege de un choque con obstáculos.</p>
 <span class="powerStatus" id="shieldStatus">🔴 INACTIVO</span>
 </div>
-
 <div class="powerCard">
 <div class="powerIcon">🧲</div>
 <strong>IMÁN</strong>
 <p>Atrae automáticamente las monedas.</p>
 <span class="powerStatus" id="magnetStatus">🔴 INACTIVO</span>
 </div>
-
 <div class="powerCard">
 <div class="powerIcon">⚡</div>
 <strong>DOBLE PUNTUACIÓN</strong>
 <p>Duplica los puntos y las monedas que consigues.</p>
 <span class="powerStatus" id="doubleStatus">🔴 INACTIVO</span>
 </div>
-
 <div class="powerCard">
 <div class="powerIcon">👑</div>
 <strong>PODER ADMIN</strong>
 <p>Permite mantener los tres poderes activos durante toda la partida.</p>
 <span class="powerStatus" id="adminPowerStatus">🔒 BLOQUEADO</span>
 </div>
-
 <button onclick="renderPowers()">🔄 ACTUALIZAR</button>
 <button onclick="closePanels()">🏠 VOLVER</button>
 </div>
@@ -424,6 +606,7 @@ if(!worlds[world])world="space";
 data.world=world;
 document.getElementById("worldSelect").value=world;
 const game=document.getElementById("game");
+game.dataset.world=world;
 game.style.background=worlds[world].background;
 game.style.borderColor=worlds[world].border;
 saveData();
@@ -1028,13 +1211,10 @@ showRecords();
 function renderPowers(){
 document.getElementById("shieldStatus").textContent=
 shield?"🟢 ACTIVO":"🔴 INACTIVO";
-
 document.getElementById("magnetStatus").textContent=
 magnet?"🟢 ACTIVO":"🔴 INACTIVO";
-
 document.getElementById("doubleStatus").textContent=
 doublePoints?"🟢 ACTIVO":"🔴 INACTIVO";
-
 document.getElementById("adminPowerStatus").textContent=
 adminMode?"👑 DESBLOQUEADO":"🔒 BLOQUEADO";
 }
